@@ -40,8 +40,8 @@
         rel="stylesheet">
 
     <!-- Tailwind CSS -->
-    <script src="/js/tailwind.min.js"></script>
-    <script src="/js/tailwind-config.js"></script>
+    <script src="./js/tailwind.min.js"></script>
+    <script src="./js/tailwind-config.js"></script>
     <!-- 聊天页面专用样式 (从内联提取) -->
     <link rel="stylesheet" href="../css/chat.css?v=20260528">
     <!-- SOP 服务入口样式 -->
@@ -70,7 +70,7 @@
                 <div class="md:hidden">
                     <button onclick="window.toggleLogoMenu()" id="logo-dropdown-btn"
                         class="flex items-center gap-1 px-3 py-1.5 rounded-lg hover:bg-white/5 transition-colors">
-                        <img src="/assets/logo-new.png" alt="审小智" class="w-7 h-7 rounded-lg">
+                        <img src="./assets/logo-new.png" alt="审小智" class="w-7 h-7 rounded-lg">
                         <span class="font-semibold text-base ml-1 font-songti">审小智</span>
                         <span class="text-sm text-gray-400">OpenCPAi</span>
                         <svg class="w-4 h-4 text-gray-400 ml-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -86,13 +86,13 @@
                 <!-- Center: Nav Links (登录前显示，绝对居中) -->
                 <div class="hidden md:flex items-center gap-8 absolute left-1/2 transform -translate-x-1/2"
                     data-auth="guest" data-original-flex="md:flex">
-                    <a href="/" class="hidden text-sm text-gray-400 hover:text-white transition-colors">简介</a>
+                    <a href="./" class="hidden text-sm text-gray-400 hover:text-white transition-colors">简介</a>
                     <a href="/#features" class="text-sm text-gray-400 hover:text-white transition-colors">功能</a>
                     <a href="javascript:void(0)" onclick="UpgradeModal.open();return false;"
                         class="text-sm text-gray-400 hover:text-white transition-colors nav-pricing-link"
                         style="display: none;">定价</a>
-                    <a href="/help/" class="text-sm text-gray-400 hover:text-white transition-colors">帮助</a>
-                    <a href="/custom/" class="text-sm text-gray-400 hover:text-white transition-colors">定制</a>
+                    <a href="./help/" class="text-sm text-gray-400 hover:text-white transition-colors">帮助</a>
+                    <a href="./custom/" class="text-sm text-gray-400 hover:text-white transition-colors">定制</a>
                     <div class="privacy-popover-trigger flex items-center gap-1.5 text-sm text-emerald-400"
                         data-privacy-trigger>
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -140,7 +140,7 @@
                             </div>
                             <div class="popover-divider"></div>
                             <div class="popover-footer">
-                                <a href="/help/#storage-mode">了解无痕模式详情 <svg class="w-3 h-3" fill="none"
+                                <a href="./help/#storage-mode">了解无痕模式详情 <svg class="w-3 h-3" fill="none"
                                         stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                             d="M9 5l7 7-7 7" />
@@ -153,7 +153,7 @@
                 <!-- Right: Auth Buttons -->
                 <div class="flex items-center gap-3 ml-auto">
                     <!-- 下载电脑版 (豆包风格, 桌面端显示, 自动检测平台, 登录后隐藏) -->
-                    <a href="/api/download/desktop-app" id="nav-download-desktop"
+                    <a href="./api/download/desktop-app" id="nav-download-desktop"
                         class="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-white/20 hover:border-white/40 hover:bg-white/5 transition-all text-sm text-gray-300 hover:text-white"
                         data-auth="guest" data-original-flex="md:flex" title="下载审小智桌面客户端">
                         <!-- 平台图标: 默认Windows, JS动态切换 -->
@@ -181,7 +181,7 @@
                         data-auth="guest" data-original-display="block">
                         登录
                     </button>
-                    <a href="/auth/register.html" id="nav-register-btn"
+                    <a href="./auth/register.html" id="nav-register-btn"
                         class="hidden md:block text-sm px-4 py-1.5 rounded-full border border-white/30 text-white hover:border-white/50 transition-all"
                         data-auth="guest" data-original-display="md:block">
                         免费注册
@@ -204,7 +204,7 @@
                     <a href="https://www.opencpai.com/pricing" target="_blank" title="查看定价方案"
                         class="hidden text-sm text-gray-300 hover:text-white transition-colors" data-auth="user">定价</a>
                     <!-- 📚 知识库入口 (所有用户可见) -->
-                    <a href="/knowledge/" target="_blank" title="知识库 — 准则·法规·实务"
+                    <a href="./knowledge/" target="_blank" title="知识库 — 准则·法规·实务"
                         class="w-8 h-8 rounded-full border border-white/20 hover:border-white/40 hover:bg-white/5 flex items-center justify-center text-gray-300 hover:text-white transition-all relative">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -212,7 +212,7 @@
                         </svg>
                     </a>
                     <!-- 🛠️ 定制服务入口 (所有用户可见) -->
-                    <a href="/custom/" title="定制服务 — 专属方案"
+                    <a href="./custom/" title="定制服务 — 专属方案"
                         class="w-8 h-8 rounded-full border border-white/20 hover:border-white/40 hover:bg-white/5 flex items-center justify-center text-gray-300 hover:text-white transition-all relative">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
                             <path stroke-linecap="round" stroke-linejoin="round"
@@ -256,14 +256,14 @@
                             <div id="notification-list" class="overflow-y-auto max-h-72 divide-y divide-white/5">
                                 <div class="p-6 text-center text-gray-500 text-sm">🔔 暂无通知</div>
                             </div>
-                            <a href="/settings/main.html#notifications"
+                            <a href="./settings/main.html#notifications"
                                 class="block text-center text-xs text-accent-blue hover:underline py-3 border-t border-white/10">
                                 查看全部通知 →
                             </a>
                         </div>
                     </div>
                     <!-- 📥 下载电脑版 (登录后, 仅Web端显示, 桌面客户端隐藏) -->
-                    <a href="/api/download/desktop-app" id="nav-download-desktop-loggedin"
+                    <a href="./api/download/desktop-app" id="nav-download-desktop-loggedin"
                         class="hidden md:hidden items-center gap-1.5 px-3 py-1.5 rounded-full border border-white/20 hover:border-white/40 hover:bg-white/5 transition-all text-sm text-gray-300 hover:text-white"
                         data-auth="user" data-original-flex="md:flex" data-hide-in-desktop="true" title="下载审小智桌面客户端">
                         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
@@ -321,7 +321,7 @@
                             </div>
                             <div class="popover-divider"></div>
                             <div class="popover-footer">
-                                <a href="/help/#storage-mode">了解无痕模式详情 <svg class="w-3 h-3" fill="none"
+                                <a href="./help/#storage-mode">了解无痕模式详情 <svg class="w-3 h-3" fill="none"
                                         stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                             d="M9 5l7 7-7 7" />
@@ -379,7 +379,7 @@
                 <div class="p-3 pt-4 pb-3 border-b border-white/5 relative">
                     <button onclick="window.toggleSidebarLogoMenu()" id="sidebar-logo-btn"
                         class="w-full flex items-center gap-3 px-2 py-1.5 rounded-lg hover:bg-white/5 transition-colors">
-                        <img src="/assets/logo-new.png" alt="审小智" class="w-8 h-8 rounded-lg">
+                        <img src="./assets/logo-new.png" alt="审小智" class="w-8 h-8 rounded-lg">
                         <span class="font-semibold text-base text-white leading-tight"><span
                                 class="font-songti">审小智</span> <span
                                 class="text-sm text-gray-400">OpenCPAi</span></span>
@@ -472,7 +472,7 @@
 
                 <!-- 工作台入口 + 点数摘要 -->
                 <div class="px-3 pt-2">
-                    <a href="/dashboard"
+                    <a href="./dashboard"
                         class="flex items-center justify-between px-3 py-2 rounded-lg hover:bg-white/5 transition-colors text-gray-300 hover:text-white">
                         <div class="flex items-center gap-2">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -682,7 +682,7 @@
                         </svg>
                         <span>升级套餐</span>
                     </a>
-                    <a href="/admin/" id="admin-menu-link"
+                    <a href="./admin/" id="admin-menu-link"
                         class="hidden w-full flex items-center gap-3 px-4 py-2.5 hover:bg-white/5 transition-colors text-sm"
                         style="color: #F59E0B;">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -691,7 +691,7 @@
                         </svg>
                         <span>管理后台</span>
                     </a>
-                    <a href="/settings/"
+                    <a href="./settings/"
                         class="w-full flex items-center gap-3 px-4 py-2.5 hover:bg-white/5 transition-colors text-gray-300 text-sm">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -701,7 +701,7 @@
                         </svg>
                         <span>设置</span>
                     </a>
-                    <a href="/help/"
+                    <a href="./help/"
                         class="w-full flex items-center justify-between px-4 py-2.5 hover:bg-white/5 transition-colors text-gray-300 text-sm">
                         <div class="flex items-center gap-3">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -745,7 +745,7 @@
 
                         <!-- Logo -->
                         <div class="animate-slide-up flex justify-center mb-5">
-                            <img src="/assets/logo-new.png" alt="审小智"
+                            <img src="./assets/logo-new.png" alt="审小智"
                                 class="logo-float logo-glow w-36 h-36 rounded-2xl">
                         </div>
 
@@ -1930,7 +1930,7 @@
                 <span class="sidebar-label">AI社群</span>
             </button>
             <div class="sidebar-popover">
-                <img src="/www-assets/sop/sop1-community.png" loading="lazy" alt="AI审计社群" class="sidebar-popover-img">
+                <img src="./www-assets/sop/sop1-community.png" loading="lazy" alt="AI审计社群" class="sidebar-popover-img">
                 <p class="sidebar-popover-text">扫码加入 AI 审计社群</p>
             </div>
         </div>
@@ -1944,7 +1944,7 @@
                 <span class="sidebar-label">客服</span>
             </button>
             <div class="sidebar-popover">
-                <img id="sidebar-support-popover-img" src="/www-assets/sop/sop3-support.png" loading="lazy" alt="售后支持"
+                <img id="sidebar-support-popover-img" src="./www-assets/sop/sop3-support.png" loading="lazy" alt="售后支持"
                     class="sidebar-popover-img">
                 <p id="sidebar-support-popover-text" class="sidebar-popover-text">扫码联系专属售后支持</p>
             </div>
@@ -1987,7 +1987,7 @@
                 <span class="sidebar-label">公众号</span>
             </button>
             <div class="sidebar-popover">
-                <img src="/assets/social/qr-wechat-mp.png" loading="lazy" alt="微信公众号" class="sidebar-popover-img">
+                <img src="./assets/social/qr-wechat-mp.png" loading="lazy" alt="微信公众号" class="sidebar-popover-img">
                 <p class="sidebar-popover-text">关注「审小智」公众号</p>
             </div>
         </div>
@@ -2002,7 +2002,7 @@
                 <span class="sidebar-label">小红书</span>
             </button>
             <div class="sidebar-popover">
-                <img src="/assets/social/qr-xiaohongshu.png" loading="lazy" alt="小红书" class="sidebar-popover-img">
+                <img src="./assets/social/qr-xiaohongshu.png" loading="lazy" alt="小红书" class="sidebar-popover-img">
                 <p class="sidebar-popover-text">关注「审小智」小红书</p>
             </div>
         </div>
@@ -2017,7 +2017,7 @@
                 <span class="sidebar-label">抖音</span>
             </button>
             <div class="sidebar-popover">
-                <img src="/assets/social/qr-douyin.png" loading="lazy" alt="抖音号" class="sidebar-popover-img">
+                <img src="./assets/social/qr-douyin.png" loading="lazy" alt="抖音号" class="sidebar-popover-img">
                 <p class="sidebar-popover-text">关注「审小智」抖音号</p>
             </div>
         </div>
@@ -2121,7 +2121,7 @@
                 <div>
                     <div class="flex items-center justify-between mb-3">
                         <span class="text-sm font-medium text-gray-300">邀请记录</span>
-                        <a href="/wallet/?tab=redeem"
+                        <a href="./wallet/?tab=redeem"
                             class="text-xs text-blue-400 hover:text-blue-300 cursor-pointer p-0">查看全部
                             →</a>
                     </div>
@@ -2193,7 +2193,7 @@
             <div>
                 <div class="flex items-center justify-between mb-3">
                     <span class="text-sm font-medium text-gray-300">我的反馈</span>
-                    <a href="/settings/main.html#myfeedback" class="text-xs text-blue-400 hover:text-blue-300">查看全部
+                    <a href="./settings/main.html#myfeedback" class="text-xs text-blue-400 hover:text-blue-300">查看全部
                         →</a>
                 </div>
                 <div id="fd-history-list" class="space-y-2 text-sm">
@@ -2253,7 +2253,7 @@
             <!-- 品牌标识 -->
             <div style="text-align:center; margin-bottom:24px;">
                 <div style="display:flex; align-items:center; justify-content:center; gap:10px; margin-bottom:10px;">
-                    <img src="/assets/logo-new.png" alt="审小智"
+                    <img src="./assets/logo-new.png" alt="审小智"
                         style="width:36px; height:36px; border-radius:10px; box-shadow:0 2px 8px rgba(0,0,0,0.3);">
                     <div>
                         <span

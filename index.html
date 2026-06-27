@@ -78,7 +78,7 @@
     <link rel="stylesheet" href="css/light-mode.css?v=20260527">
     <link rel="stylesheet" href="css/shenxiaozhi-light.css?v=20260627">
     <!-- Tailwind CSS -->
-    <script src="/js/tailwind.min.js"></script>
+    <script src="./js/tailwind.min.js"></script>
     <script>
         tailwind.config = {
             theme: {
@@ -117,7 +117,7 @@
         <nav class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
             <!-- Logo -->
             <a href="#" class="flex items-center gap-3">
-                <img class="w-10 h-10 rounded-xl" src="/assets/logo-new.png" alt="审小智">
+                <img class="w-10 h-10 rounded-xl" src="./assets/logo-new.png" alt="审小智">
                 <div class="flex flex-col leading-tight">
                     <span class="text-lg font-songti font-bold text-white">审小智</span>
                     <span class="text-xs text-gray-500 font-medium tracking-wide">OpenCPAi</span>
@@ -130,9 +130,9 @@
                 <a href="#pricing" class="text-gray-400 hover:text-white transition-colors">定价</a>
                 <a href="#security" class="text-gray-400 hover:text-white transition-colors">安全</a>
                 <a href="#about" class="text-gray-400 hover:text-white transition-colors">关于</a>
-                <a href="/custom/" class="text-gray-400 hover:text-white transition-colors">定制</a>
-                <a href="/knowledge/" class="text-gray-400 hover:text-white transition-colors" target="_blank">知识库</a>
-                <a href="/channel/" class="text-gray-400 hover:text-white transition-colors">代理</a>
+                <a href="./custom/" class="text-gray-400 hover:text-white transition-colors">定制</a>
+                <a href="./knowledge/" class="text-gray-400 hover:text-white transition-colors" target="_blank">知识库</a>
+                <a href="./channel/" class="text-gray-400 hover:text-white transition-colors">代理</a>
                 <a href="https://edu.opencpai.com" target="_blank"
                     class="relative text-gray-400 hover:text-white transition-colors inline-flex items-center gap-1">
                     教育版
@@ -143,7 +143,7 @@
 
             <!-- CTA: 下载 + 登录 + 开始体验 -->
             <div class="flex items-center gap-3">
-                <a href="/api/download/desktop-app" id="home-download-btn"
+                <a href="./api/download/desktop-app" id="home-download-btn"
                     class="hidden md:flex items-center gap-1.5 px-4 py-2 border border-white/20 rounded-lg text-gray-300 hover:text-white hover:border-white/40 transition-all font-medium">
                     <!-- Windows -->
                     <svg id="home-dl-icon-win" class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
@@ -171,16 +171,16 @@
                             d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707M17.657 17.657l-.707-.707M6.343 6.343l-.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z" />
                     </svg>
                 </button>
-                <a href="/auth/login.html" id="home-login-btn"
+                <a href="./auth/login.html" id="home-login-btn"
                     class="px-4 py-2 text-gray-400 hover:text-white transition-colors font-medium">
                     登录
                 </a>
-                <a href="/chat/" id="home-try-btn" class="px-5 py-2.5 bg-gradient-brand rounded-lg font-medium text-white
+                <a href="./chat/" id="home-try-btn" class="px-5 py-2.5 bg-gradient-brand rounded-lg font-medium text-white
                           shadow-brand hover:shadow-elevated transition-all duration-300 hover:scale-[1.02]">
                     免费试用
                 </a>
                 <!-- 已登录态（默认隐藏） -->
-                <a href="/chat/" id="home-workspace-btn" class="hidden px-5 py-2.5 bg-gradient-brand rounded-lg font-medium text-white
+                <a href="./chat/" id="home-workspace-btn" class="hidden px-5 py-2.5 bg-gradient-brand rounded-lg font-medium text-white
                           shadow-brand hover:shadow-elevated transition-all duration-300 hover:scale-[1.02]">
                     进入工作台
                 </a>
@@ -215,7 +215,7 @@
 
                 <!-- Main Headline — 居中大气排布 -->
                 <div class="hero-brand-block mb-12">
-                    <img class="hero-logo-img" src="/assets/logo-new.png" alt="审小智">
+                    <img class="hero-logo-img" src="./assets/logo-new.png" alt="审小智">
                     <div class="hero-brand-text">
                         <h1 class="hero-title font-songti">审小智</h1>
                         <p class="hero-subtitle">OpenCPAi</p>
@@ -272,7 +272,7 @@
 
                 <!-- CTA -->
                 <div class="flex flex-wrap gap-4">
-                    <a href="/chat/"
+                    <a href="./chat/"
                         class="inline-flex items-center gap-2 px-8 py-3.5 bg-gradient-brand text-white font-semibold rounded-xl shadow-brand hover:shadow-elevated transition-all duration-300 hover:scale-[1.02]">
                         <span>🎁 领取礼包</span>
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -302,7 +302,7 @@
                     效率 · 沟通 · 风险 · 增值，让审计师专注专业判断
                 </p>
                 <div class="text-center mb-12">
-                    <a href="/pricing/#feature-comparison-table"
+                    <a href="./pricing/#feature-comparison-table"
                         class="inline-flex items-center gap-2 text-accent-blue hover:text-white transition-colors font-medium text-sm">
                         了解所有功能明细 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -548,7 +548,7 @@
                 <p class="text-sm text-gray-500 text-center mb-4">月度点数不够？可购买权益包补充 · 正式功能统一 1 点/次 <span
                         class="promo-price" style="font-size:0.8rem;padding:1px 6px;">🔥 限时活动价 1点/次</span></p>
                 <div class="text-center mb-12">
-                    <a href="/pricing/#feature-comparison-table"
+                    <a href="./pricing/#feature-comparison-table"
                         class="inline-flex items-center gap-2 text-accent-blue hover:text-white transition-colors font-medium text-sm">
                         了解所有功能明细 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -774,17 +774,17 @@
                 </h2>
                 <p class="text-gray-500 mb-8">新手入门、常见问题、在线客服，我们随时为您服务</p>
                 <div class="flex flex-wrap gap-6 justify-center">
-                    <a href="/help/"
+                    <a href="./help/"
                         class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-bg-card border border-white/5 text-gray-300 hover:text-white hover:border-accent-blue/20 transition-all">
                         📖 新手教程
                     </a>
-                    <a href="/help/#faq"
+                    <a href="./help/#faq"
                         class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-bg-card border border-white/5 text-gray-300 hover:text-white hover:border-accent-blue/20 transition-all">
                         ❓ 常见问题
                     </a>
                     <div class="sop-hover-qr-wrap">
                         <button
-                            onclick="QRModal.open({title:'扫码添加售前顾问',description:'扫码添加售前顾问，获取报价与演示',imageUrl:'/www-assets/sop/sop2-presale.png'})"
+                            onclick="QRModal.open({title:'扫码添加售前顾问',description:'扫码添加售前顾问，获取报价与演示',imageUrl:'/assets/social/wechat-qr.jpg'})"
                             class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-bg-card border border-white/5 text-gray-300 hover:text-white hover:border-accent-blue/20 transition-all">
                             💬 联系客服
                         </button>
@@ -809,7 +809,7 @@
                         <p class="text-gray-400 mb-10 max-w-lg mx-auto">
                             上传科目余额表，3分钟生成完整审计底稿。零门槛，免安装，即开即用。
                         </p>
-                        <a href="/chat/" class="inline-flex items-center gap-2 px-10 py-4 bg-gradient-brand
+                        <a href="./chat/" class="inline-flex items-center gap-2 px-10 py-4 bg-gradient-brand
                                   rounded-xl font-semibold text-lg text-white shadow-brand hover:shadow-elevated 
                                   transition-all duration-300 hover:scale-[1.02]">
                             <span>免费试用 · 立即注册</span>
@@ -832,7 +832,7 @@
                     <div class="grid grid-cols-2 sm:grid-cols-[2fr_1fr_1fr_1fr] gap-x-4 gap-y-6 lg:w-[45%] shrink-0">
                         <div class="col-span-2 sm:col-span-1">
                             <div class="flex items-center gap-3 mb-4">
-                                <img src="/assets/logo-new.png" alt="审小智" class="w-8 h-8 rounded-lg">
+                                <img src="./assets/logo-new.png" alt="审小智" class="w-8 h-8 rounded-lg">
                                 <div class="flex flex-col leading-tight">
                                     <span class="font-songti font-bold text-white">审小智</span>
                                     <span class="text-xs text-gray-500">OpenCPAi</span>
@@ -846,17 +846,17 @@
                                 class="block text-sm text-gray-500 hover:text-gray-300 transition-colors mb-2">功能</a>
                             <a href="#pricing"
                                 class="block text-sm text-gray-500 hover:text-gray-300 transition-colors mb-2">套餐</a>
-                            <a href="/download/"
+                            <a href="./download/"
                                 class="block text-sm text-gray-500 hover:text-gray-300 transition-colors mb-2">下载</a>
                         </div>
                         <div>
                             <h4 class="font-semibold text-gray-300 mb-3">支持</h4>
-                            <a href="/help/"
+                            <a href="./help/"
                                 class="block text-sm text-gray-500 hover:text-gray-300 transition-colors mb-2">帮助中心</a>
-                            <a href="/custom/"
+                            <a href="./custom/"
                                 class="block text-sm text-gray-500 hover:text-gray-300 transition-colors mb-2">定制服务</a>
                             <a href="javascript:void(0)"
-                                onclick="QRModal.open({title:'联系我们',description:'扫码添加售前顾问，获取报价与演示',imageUrl:'/www-assets/sop/sop2-presale.png'})"
+                                onclick="QRModal.open({title:'联系我们',description:'扫码添加售前顾问，获取报价与演示',imageUrl:'/assets/social/wechat-qr.jpg'})"
                                 class="block text-sm text-gray-500 hover:text-gray-300 transition-colors mb-2 cursor-pointer">联系我们</a>
                         </div>
                         <div>
@@ -875,25 +875,25 @@
                             <div class="text-center cursor-pointer"
                                 onclick="QRModal.open({title:'微信公众号',description:'关注「审小智」公众号，获取审计干货与产品动态',imageUrl:'/assets/social/qr-wechat-mp.png'})">
                                 <h4 class="font-semibold text-gray-300 mb-2 text-sm">公众号</h4>
-                                <img src="/assets/social/qr-wechat-mp.png" alt="微信公众号"
+                                <img src="./assets/social/qr-wechat-mp.png" alt="微信公众号"
                                     class="w-24 h-24 rounded-xl mx-auto border border-white/10 bg-white p-1 hover:scale-105 transition-transform">
                             </div>
                             <div class="text-center cursor-pointer"
                                 onclick="QRModal.open({title:'视频号',description:'关注「审小智」视频号，观看审计实操演示',imageUrl:'/assets/social/qr-channels.png'})">
                                 <h4 class="font-semibold text-gray-300 mb-2 text-sm">视频号</h4>
-                                <img src="/assets/social/qr-channels.png" alt="视频号"
+                                <img src="./assets/social/qr-channels.png" alt="视频号"
                                     class="w-24 h-24 rounded-xl mx-auto border border-white/10 bg-white p-1 hover:scale-105 transition-transform">
                             </div>
                             <div class="text-center cursor-pointer"
                                 onclick="QRModal.open({title:'小红书',description:'关注「审小智」小红书，发现审计新方式',imageUrl:'/assets/social/qr-xiaohongshu.png'})">
                                 <h4 class="font-semibold text-gray-300 mb-2 text-sm">小红书</h4>
-                                <img src="/assets/social/qr-xiaohongshu.png" alt="小红书"
+                                <img src="./assets/social/qr-xiaohongshu.png" alt="小红书"
                                     class="w-24 h-24 rounded-xl mx-auto border border-white/10 bg-white p-1 hover:scale-105 transition-transform">
                             </div>
                             <div class="text-center cursor-pointer"
                                 onclick="QRModal.open({title:'抖音号',description:'关注「审小智」抖音号，每周审计知识分享',imageUrl:'/assets/social/qr-douyin.png'})">
                                 <h4 class="font-semibold text-gray-300 mb-2 text-sm">抖音号</h4>
-                                <img src="/assets/social/qr-douyin.png" alt="抖音号"
+                                <img src="./assets/social/qr-douyin.png" alt="抖音号"
                                     class="w-24 h-24 rounded-xl mx-auto border border-white/10 bg-white p-1 hover:scale-105 transition-transform">
                             </div>
                         </div>
@@ -904,9 +904,9 @@
                 <div class="pt-8 border-t border-white/5 flex flex-col items-center gap-3">
                     <!-- 法律协议 -->
                     <p class="text-xs text-gray-600 m-0 flex flex-wrap justify-center gap-x-3 gap-y-1">
-                        <a href="/legal/terms.html" class="hover:text-gray-400 transition-colors">用户服务协议</a>
-                        <a href="/legal/privacy.html" class="hover:text-gray-400 transition-colors">隐私政策</a>
-                        <a href="/legal/data-agreement.html" class="hover:text-gray-400 transition-colors">数据使用协议</a>
+                        <a href="./legal/terms.html" class="hover:text-gray-400 transition-colors">用户服务协议</a>
+                        <a href="./legal/privacy.html" class="hover:text-gray-400 transition-colors">隐私政策</a>
+                        <a href="./legal/data-agreement.html" class="hover:text-gray-400 transition-colors">数据使用协议</a>
                     </p>
                 </div>
             </div>
@@ -919,7 +919,7 @@
         <!-- 联系客服 -->
         <div class="sidebar-item" data-tooltip="联系客服">
             <button class="sidebar-btn"
-                onclick="QRModal.open({title:'扫码添加售前顾问',description:'扫码添加售前顾问，获取报价与演示',imageUrl:'/www-assets/sop/sop2-presale.png'})">
+                onclick="QRModal.open({title:'扫码添加售前顾问',description:'扫码添加售前顾问，获取报价与演示',imageUrl:'/assets/social/wechat-qr.jpg'})">
                 <svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
                     <path
                         d="M18.364 5.636a9 9 0 11-12.728 0M12 1v8m-4.5 3.5a4.5 4.5 0 009 0M8 14.5V17a4 4 0 008 0v-2.5" />
@@ -927,13 +927,13 @@
                 <span class="sidebar-label">客服</span>
             </button>
             <div class="sidebar-popover">
-                <img src="/www-assets/sop/sop2-presale.png" loading="lazy" alt="售前客服" class="sidebar-popover-img">
+                <img src="./assets/social/wechat-qr.jpg" loading="lazy" alt="售前客服" class="sidebar-popover-img">
                 <p class="sidebar-popover-text">扫码添加售前顾问</p>
             </div>
         </div>
         <!-- 反馈 -->
         <div class="sidebar-item" data-tooltip="意见反馈">
-            <a href="/help/#feedback" class="sidebar-btn">
+            <a href="./help/#feedback" class="sidebar-btn">
                 <svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
                     <path
                         d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
@@ -970,7 +970,7 @@
                 <span class="sidebar-label">公众号</span>
             </button>
             <div class="sidebar-popover">
-                <img src="/assets/social/qr-wechat-mp.png" loading="lazy" alt="微信公众号" class="sidebar-popover-img">
+                <img src="./assets/social/qr-wechat-mp.png" loading="lazy" alt="微信公众号" class="sidebar-popover-img">
                 <p class="sidebar-popover-text">关注「审小智」公众号</p>
             </div>
         </div>
@@ -985,7 +985,7 @@
                 <span class="sidebar-label">小红书</span>
             </button>
             <div class="sidebar-popover">
-                <img src="/assets/social/qr-xiaohongshu.png" loading="lazy" alt="小红书" class="sidebar-popover-img">
+                <img src="./assets/social/qr-xiaohongshu.png" loading="lazy" alt="小红书" class="sidebar-popover-img">
                 <p class="sidebar-popover-text">关注「审小智」小红书</p>
             </div>
         </div>
@@ -1000,7 +1000,7 @@
                 <span class="sidebar-label">抖音</span>
             </button>
             <div class="sidebar-popover">
-                <img src="/assets/social/qr-douyin.png" loading="lazy" alt="抖音号" class="sidebar-popover-img">
+                <img src="./assets/social/qr-douyin.png" loading="lazy" alt="抖音号" class="sidebar-popover-img">
                 <p class="sidebar-popover-text">关注「审小智」抖音号</p>
             </div>
         </div>
@@ -1022,15 +1022,15 @@
     <!-- Scripts -->
     <script src="js/config.js"></script>
     <!-- 支付弹窗依赖 (首页"选择XX版"按钮直接付费) -->
-    <script src="/js/utils.js"></script>
-    <script src="/js/auth.js"></script>
-    <script src="/js/qrcodegen.min.js"></script>
-    <script src="/js/unified-pay-modal.js?v=20260412a"></script>
-    <link rel="stylesheet" href="/css/unified-pay-modal.css?v=20260412a">
+    <script src="./js/utils.js"></script>
+    <script src="./js/auth.js"></script>
+    <script src="./js/qrcodegen.min.js"></script>
+    <script src="./js/unified-pay-modal.js?v=20260412a"></script>
+    <link rel="stylesheet" href="./css/unified-pay-modal.css?v=20260412a">
     <!-- BillingV8 — 套餐定价 / 配额数据(从 /api/v1/plans 同步 DB) -->
-    <script src="/js/billing-v8.js?v=20260509b"></script>
+    <script src="./js/billing-v8.js?v=20260509b"></script>
     <!-- 首页定价卡片 DB 同步(用 BillingV8 真值替换硬编码价格) -->
-    <script src="/js/homepage-pricing-sync.js?v=20260618a"></script>
+    <script src="./js/homepage-pricing-sync.js?v=20260618a"></script>
     <!-- 首页登录状态检测 -->
     <script>
             (function () {
@@ -1099,7 +1099,7 @@
                         const perCredit = p.boost_calls > 0 ? (p.price_yuan / p.boost_calls).toFixed(p.price_yuan / p.boost_calls < 1 ? 2 : 0) : '-';
                         const featured = !!p.is_featured;
                         return `
-                        <a href="/pricing/#boost" class="${featured ? featuredClass : normalClass}">
+                        <a href="./pricing/#boost" class="${featured ? featuredClass : normalClass}">
                             ${featured ? '<span class="absolute -top-2.5 left-1/2 -translate-x-1/2 bg-gradient-brand text-white text-xs font-semibold px-3 py-0.5 rounded-full">⭐ 最受欢迎</span>' : ''}
                             <p class="text-xs text-gray-500 mb-1">${featured ? '忙季必备' : '按需加量'}</p>
                             <p class="font-display text-2xl font-bold text-white mb-0.5">¥${p.price_yuan}</p>
@@ -1110,7 +1110,7 @@
                 })
                 .catch(err => {
                     console.warn('权益包加载失败', err);
-                    box.innerHTML = '<div class="col-span-3 p-5 text-center text-sm text-gray-500">权益包信息加载失败，请到 <a href="/pricing/#boost" class="text-accent-blue underline">定价页</a> 查看</div>';
+                    box.innerHTML = '<div class="col-span-3 p-5 text-center text-sm text-gray-500">权益包信息加载失败，请到 <a href="./pricing/#boost" class="text-accent-blue underline">定价页</a> 查看</div>';
                 });
         })();
     </script>
