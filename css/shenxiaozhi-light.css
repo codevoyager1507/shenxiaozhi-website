@@ -1,0 +1,277 @@
+/**
+ * 审小智 浅色主题 v2.0
+ * 对齐桌面端APP风格
+ * 背景：#F8F9FA | 主色：#2563EB | 辅色：#6366F1
+ */
+
+[data-theme="light"] {
+    /* ========== 背景层级 ========== */
+    --bg-base: #F8F9FA;
+    --bg-primary: #FFFFFF;
+    --bg-secondary: #FFFFFF;
+    --bg-tertiary: #F3F4F6;
+    --bg-elevated: #FFFFFF;
+
+    /* ========== 文字层级 ========== */
+    --text-primary: #1A1A1A;
+    --text-secondary: #6B7280;
+    --text-tertiary: #9CA3AF;
+    --text-disabled: #D1D5DB;
+
+    /* ========== 边框 ========== */
+    --border-default: #E5E7EB;
+    --border-hover: #D1D5DB;
+    --border-active: #2563EB;
+
+    /* ========== 品牌色 ========== */
+    --brand-primary: #2563EB;
+    --brand-secondary: #6366F1;
+    --brand-cyan: #06B6D4;
+    --brand-gradient: linear-gradient(135deg, #2563EB, #6366F1);
+    --brand-gradient-cyan: linear-gradient(135deg, #2563EB, #06B6D4);
+
+    /* ========== 交互状态 ========== */
+    --hover-overlay: rgba(37, 99, 235, 0.05);
+    --active-overlay: rgba(37, 99, 235, 0.1);
+    --focus-ring: rgba(37, 99, 235, 0.3);
+
+    /* ========== 阴影 ========== */
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.07);
+    --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+
+    /* ========== 功能色 ========== */
+    --color-success: #10B981;
+    --color-warning: #F59E0B;
+    --color-error: #EF4444;
+    --color-info: #2563EB;
+}
+
+/* ========== 导航栏修复 ========== */
+[data-theme="light"] header,
+[data-theme="light"] #header {
+    background: rgba(248, 249, 250, 0.9) !important;
+    border-bottom: 1px solid #E5E7EB !important;
+}
+
+[data-theme="light"] nav {
+    color: #1A1A1A !important;
+}
+
+[data-theme="light"] nav a {
+    color: #6B7280 !important;
+}
+
+[data-theme="light"] nav a:hover {
+    color: #1A1A1A !important;
+}
+
+[data-theme="light"] nav .text-white {
+    color: #1A1A1A !important;
+}
+
+[data-theme="light"] nav .text-gray-400 {
+    color: #6B7280 !important;
+}
+
+[data-theme="light"] nav .text-gray-500 {
+    color: #9CA3AF !important;
+}
+
+[data-theme="light"] nav .text-gray-300 {
+    color: #6B7280 !important;
+}
+
+[data-theme="light"] nav .border-white\/5,
+[data-theme="light"] nav .border-white\/20 {
+    border-color: #E5E7EB !important;
+}
+
+[data-theme="light"] nav .hover\:text-white:hover {
+    color: #1A1A1A !important;
+}
+
+[data-theme="light"] nav .hover\:border-white\/40:hover {
+    border-color: #D1D5DB !important;
+}
+
+[data-theme="light"] nav .hover\:bg-white\/5:hover {
+    background: rgba(37, 99, 235, 0.05) !important;
+}
+
+/* ========== 全局文字修复 ========== */
+[data-theme="light"] .text-white {
+    color: #1A1A1A !important;
+}
+
+[data-theme="light"] .text-gray-400 {
+    color: #6B7280 !important;
+}
+
+[data-theme="light"] .text-gray-500 {
+    color: #9CA3AF !important;
+}
+
+[data-theme="light"] .text-gray-300 {
+    color: #6B7280 !important;
+}
+
+/* ========== 全局背景修复 ========== */
+[data-theme="light"] .bg-bg-dark,
+[data-theme="light"] .bg-bg-dark\/90 {
+    background: rgba(248, 249, 250, 0.9) !important;
+}
+
+[data-theme="light"] .bg-bg-card,
+[data-theme="light"] .bg-bg-secondary {
+    background: #FFFFFF !important;
+}
+
+[data-theme="light"] .bg-bg-tertiary {
+    background: #F3F4F6 !important;
+}
+
+/* ========== 全局边框修复 ========== */
+[data-theme="light"] .border-white\/5 {
+    border-color: #E5E7EB !important;
+}
+
+[data-theme="light"] .border-white\/10 {
+    border-color: #E5E7EB !important;
+}
+
+[data-theme="light"] .border-white\/20 {
+    border-color: #E5E7EB !important;
+}
+
+/* ========== 卡片和面板 ========== */
+[data-theme="light"] .card,
+[data-theme="light"] .panel {
+    background: #FFFFFF !important;
+    border: 1px solid #E5E7EB !important;
+}
+
+/* ========== 输入框 ========== */
+[data-theme="light"] input,
+[data-theme="light"] textarea,
+[data-theme="light"] select {
+    background: #FFFFFF !important;
+    border: 1px solid #E5E7EB !important;
+    color: #1A1A1A !important;
+}
+
+[data-theme="light"] input:focus,
+[data-theme="light"] textarea:focus {
+    border-color: #2563EB !important;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.3) !important;
+}
+
+/* ========== 按钮 ========== */
+[data-theme="light"] button.primary,
+[data-theme="light"] .btn-primary {
+    background: linear-gradient(135deg, #2563EB, #6366F1) !important;
+    color: white !important;
+}
+
+[data-theme="light"] button.secondary,
+[data-theme="light"] .btn-secondary {
+    background: #FFFFFF !important;
+    color: #1A1A1A !important;
+    border: 1px solid #E5E7EB !important;
+}
+
+/* ========== 表格 ========== */
+[data-theme="light"] th {
+    background: #F3F4F6 !important;
+    color: #1A1A1A !important;
+}
+
+[data-theme="light"] td {
+    border-bottom: 1px solid #E5E7EB !important;
+}
+
+/* ========== 代码块 ========== */
+[data-theme="light"] pre,
+[data-theme="light"] code {
+    background: #F3F4F6 !important;
+    color: #1A1A1A !important;
+}
+
+/* ========== 链接 ========== */
+[data-theme="light"] a {
+    color: #2563EB !important;
+}
+
+/* ========== 分割线 ========== */
+[data-theme="light"] hr {
+    border-color: #E5E7EB !important;
+}
+
+/* ========== 滚动条 ========== */
+[data-theme="light"] ::-webkit-scrollbar-track {
+    background: #F3F4F6 !important;
+}
+
+[data-theme="light"] ::-webkit-scrollbar-thumb {
+    background: #D1D5DB !important;
+}
+
+[data-theme="light"] ::-webkit-scrollbar-thumb:hover {
+    background: #9CA3AF !important;
+}
+
+/* ========== 侧边栏 ========== */
+[data-theme="light"] .sidebar,
+[data-theme="light"] [class*="sidebar"] {
+    background: #FFFFFF !important;
+    border-right: 1px solid #E5E7EB !important;
+}
+
+/* ========== 聊天界面 ========== */
+[data-theme="light"] .chat-message.user,
+[data-theme="light"] [class*="user-message"] {
+    background: linear-gradient(135deg, #2563EB, #6366F1) !important;
+    color: white !important;
+}
+
+[data-theme="light"] .chat-message.assistant,
+[data-theme="light"] [class*="assistant-message"] {
+    background: #FFFFFF !important;
+    border: 1px solid #E5E7EB !important;
+}
+
+/* ========== 提示框 ========== */
+[data-theme="light"] .alert-info {
+    background: rgba(37, 99, 235, 0.1) !important;
+    border: 1px solid rgba(37, 99, 235, 0.2) !important;
+    color: #2563EB !important;
+}
+
+[data-theme="light"] .alert-success {
+    background: rgba(16, 185, 129, 0.1) !important;
+    border: 1px solid rgba(16, 185, 129, 0.2) !important;
+    color: #10B981 !important;
+}
+
+/* ========== 标签 ========== */
+[data-theme="light"] .tag {
+    background: rgba(37, 99, 235, 0.1) !important;
+    color: #2563EB !important;
+}
+
+/* ========== 深色背景区域修复 ========== */
+[data-theme="light"] section,
+[data-theme="light"] div {
+    background-color: inherit;
+}
+
+[data-theme="light"] .bg-black,
+[data-theme="light"] .bg-gray-900,
+[data-theme="light"] .bg-gray-800 {
+    background: #F8F9FA !important;
+}
+
+[data-theme="light"] .bg-gray-700,
+[data-theme="light"] .bg-gray-600 {
+    background: #F3F4F6 !important;
+}

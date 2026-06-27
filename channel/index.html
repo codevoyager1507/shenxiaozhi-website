@@ -1,0 +1,537 @@
+﻿<!DOCTYPE html>
+<!--
+  ================================================================
+  渠道代理招募页（/channel/）— 与官网首页 www/index.html 风格统一。
+  规则：
+  ① 禁止在此文件中内联 <script> 逻辑，所有 JS 去 www/js/channel-landing.js
+  ② 禁止在此文件中内联 <style>，样式使用 tailwind + styles.css + homepage.css
+  ③ 本页职责单一：招募 + 申请（后端复用 /api/channel/applications）
+  ================================================================
+-->
+<html lang="zh-CN" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>伙伴计划 - 审小智 OpenCPAi</title>
+    <meta name="description" content="加入审小智伙伴计划，分享AI审计工具，获取丰厚收益。无需押金，每月结算，客户成交后长期归属。立即申请成为审小智推荐型 / 代理型 / 战略型伙伴。">
+    <meta name="keywords" content="审小智,OpenCPAi,渠道合作,代理招募,伙伴计划,AI审计">
+
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+    <link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Serif+SC:wght@600;700;900&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="/css/theme.css">
+    <!-- 浅色主题全局适配 -->
+    <link rel="stylesheet" href="/css/light-mode.css?v=20260529c">
+    <script src="/js/tailwind.min.js"></script>
+    <script src="/js/tailwind-config.js"></script>
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="/css/homepage.css">
+    <link rel="stylesheet" href="/css/sop.css">
+
+    <script src="/js/utils.js"></script>
+</head>
+
+<body class="bg-bg-dark text-gray-100 font-inter antialiased">
+
+    <!-- ========== HEADER ========== -->
+    <header id="header" class="fixed top-0 left-0 right-0 z-50 bg-bg-dark/90 backdrop-blur-lg border-b border-white/5">
+        <nav class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+            <a href="/" class="flex items-center gap-3">
+                <img class="w-10 h-10 rounded-xl" src="/assets/logo-new.png" alt="审小智">
+                <div class="flex flex-col leading-tight">
+                    <span class="text-lg font-songti font-bold text-white">审小智</span>
+                    <span class="text-xs text-gray-500 font-medium tracking-wide">OpenCPAi</span>
+                </div>
+            </a>
+
+            <div class="hidden md:flex items-center gap-8">
+                <a href="/#products" class="text-gray-400 hover:text-white transition-colors">产品</a>
+                <a href="/#pricing" class="text-gray-400 hover:text-white transition-colors">定价</a>
+                <a href="/#security" class="text-gray-400 hover:text-white transition-colors">安全</a>
+                <a href="/#about" class="text-gray-400 hover:text-white transition-colors">关于</a>
+                <a href="/custom/" class="text-gray-400 hover:text-white transition-colors">定制</a>
+                <a href="/knowledge/" class="text-gray-400 hover:text-white transition-colors" target="_blank">知识库</a>
+                <a href="/channel/" class="text-white font-medium transition-colors">代理</a>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <a href="/auth/login.html" id="channel-login-btn"
+                    class="px-4 py-2 text-gray-400 hover:text-white transition-colors font-medium">登录</a>
+                <a href="/chat/" id="channel-try-btn"
+                    class="px-5 py-2.5 bg-gradient-brand rounded-lg font-medium text-white shadow-brand hover:shadow-elevated transition-all duration-300 hover:scale-[1.02]">免费试用</a>
+                <a href="/chat/" id="channel-workspace-btn"
+                    class="hidden px-5 py-2.5 bg-gradient-brand rounded-lg font-medium text-white shadow-brand hover:shadow-elevated transition-all duration-300 hover:scale-[1.02]">进入工作台</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- ========== HERO ========== -->
+        <section id="hero" class="pt-32 pb-16 relative overflow-hidden">
+            <div class="absolute top-20 right-[10%] w-72 h-72 bg-accent-blue/10 rounded-full blur-3xl"></div>
+            <div class="absolute bottom-10 left-[5%] w-56 h-56 bg-accent-cyan/10 rounded-full blur-3xl"></div>
+            <div class="absolute top-1/2 left-1/3 w-40 h-40 bg-accent-purple/10 rounded-full blur-3xl"></div>
+
+            <div class="max-w-5xl mx-auto px-6 relative z-10 text-center">
+                <div
+                    class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-accent-blue/10 border border-accent-blue/20 mb-8">
+                    <svg class="w-4 h-4 text-accent-blue" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path
+                            d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" />
+                        <path d="M20 3v4" />
+                        <path d="M22 5h-4" />
+                    </svg>
+                    <span class="text-sm font-medium text-accent-blue">伙伴计划 · 诚邀合作</span>
+                </div>
+
+                <h1 class="font-display text-4xl md:text-6xl font-bold leading-tight text-white mb-6">
+                    加入审小智伙伴计划<br>
+                    <span class="text-gradient-brand">共享 AI 审计红利</span>
+                </h1>
+                <p class="text-lg md:text-xl text-gray-400 max-w-3xl mx-auto leading-8 mb-10">
+                    无论您是个人还是机构，只要拥有审计、财税行业资源，<br class="hidden md:inline">
+                    即可成为我们的合作伙伴，获得丰厚收益。
+                </p>
+
+                <div class="flex flex-wrap items-center justify-center gap-4 mb-8">
+                    <a href="#apply"
+                        class="inline-flex items-center gap-2 px-8 py-3.5 bg-gradient-brand text-white font-semibold rounded-xl shadow-brand hover:shadow-elevated transition-all duration-300 hover:scale-[1.02]">
+                        立即申请加入
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                        </svg>
+                    </a>
+                    <button type="button" id="channel-contact-btn"
+                        class="inline-flex items-center gap-2 px-8 py-3.5 border border-white/20 bg-white/5 text-white font-semibold rounded-xl hover:bg-white/10 hover:border-white/30 transition-all">
+                        联系渠道顾问
+                    </button>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-gray-500">
+                    <span class="flex items-center gap-1.5"><span
+                            class="w-1.5 h-1.5 rounded-full bg-accent-green"></span>无需押金</span>
+                    <span class="flex items-center gap-1.5"><span
+                            class="w-1.5 h-1.5 rounded-full bg-accent-green"></span>次月结算</span>
+                    <span class="flex items-center gap-1.5"><span
+                            class="w-1.5 h-1.5 rounded-full bg-accent-green"></span>客户归属清晰</span>
+                    <span class="flex items-center gap-1.5"><span
+                            class="w-1.5 h-1.5 rounded-full bg-accent-green"></span>专属客服支持</span>
+                    <span class="flex items-center gap-1.5"><span
+                            class="w-1.5 h-1.5 rounded-full bg-accent-blue"></span>
+                        已有 <span id="approved-partner-count" class="text-white font-semibold">0</span> 位伙伴加入
+                    </span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== 三类伙伴 ========== -->
+        <section class="py-16 px-6">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-12">
+                    <h2 class="font-display text-3xl md:text-4xl font-bold text-white mb-4">三种合作模式，总有一款适合您</h2>
+                    <p class="text-gray-400 max-w-2xl mx-auto">根据您的资源类型与合作深度，我们提供三种伙伴方案。</p>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-6">
+                    <article
+                        class="p-7 rounded-2xl bg-bg-card border border-white/5 hover:border-accent-blue/30 transition-all">
+                        <div
+                            class="w-12 h-12 rounded-xl bg-accent-blue/15 text-accent-blue flex items-center justify-center text-xl font-bold mb-5">
+                            01</div>
+                        <h3 class="text-xl font-bold text-white mb-2">推荐型伙伴</h3>
+                        <p class="text-sm text-accent-blue mb-4">分享链接 · 推荐线索</p>
+                        <ul class="space-y-2 text-sm text-gray-400">
+                            <li><span class="text-gray-500">适合：</span>个人、KOL、审计师、税务师、培训讲师</li>
+                            <li><span class="text-gray-500">职责：</span>分享专属链接，推荐客户线索</li>
+                            <li><span class="text-gray-500">收益：</span>首次成交高额分成</li>
+                            <li><span class="text-gray-500">门槛：</span>无门槛，在线申请即可</li>
+                        </ul>
+                    </article>
+
+                    <article
+                        class="p-7 rounded-2xl bg-bg-card border border-accent-purple/30 relative hover:border-accent-purple/50 transition-all">
+                        <span
+                            class="absolute -top-3 left-7 px-3 py-1 text-xs font-semibold bg-gradient-brand text-white rounded-full">推荐</span>
+                        <div
+                            class="w-12 h-12 rounded-xl bg-accent-purple/15 text-accent-purple flex items-center justify-center text-xl font-bold mb-5">
+                            02</div>
+                        <h3 class="text-xl font-bold text-white mb-2">代理型伙伴</h3>
+                        <p class="text-sm text-accent-purple mb-4">自主跟进 · 演示成交</p>
+                        <ul class="space-y-2 text-sm text-gray-400">
+                            <li><span class="text-gray-500">适合：</span>财税机构、软件代理商、咨询公司、事务所</li>
+                            <li><span class="text-gray-500">职责：</span>自主跟进客户、演示、成交与续费服务</li>
+                            <li><span class="text-gray-500">收益：</span>成交分成 + 续费分成</li>
+                            <li><span class="text-gray-500">门槛：</span>具备客户资源，需审核</li>
+                        </ul>
+                    </article>
+
+                    <article
+                        class="p-7 rounded-2xl bg-bg-card border border-white/5 hover:border-accent-cyan/30 transition-all">
+                        <div
+                            class="w-12 h-12 rounded-xl bg-accent-cyan/15 text-accent-cyan flex items-center justify-center text-xl font-bold mb-5">
+                            03</div>
+                        <h3 class="text-xl font-bold text-white mb-2">战略型伙伴</h3>
+                        <p class="text-sm text-accent-cyan mb-4">联合活动 · 深度嵌入</p>
+                        <ul class="space-y-2 text-sm text-gray-400">
+                            <li><span class="text-gray-500">适合：</span>行业协会、培训机构、财税平台、产业园</li>
+                            <li><span class="text-gray-500">职责：</span>联合活动、品牌联名、API 对接</li>
+                            <li><span class="text-gray-500">收益：</span>按合作深度分成</li>
+                            <li><span class="text-gray-500">门槛：</span>行业影响力机构，单独洽谈</li>
+                        </ul>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== 四项优势 ========== -->
+        <section class="py-16 px-6 bg-bg-card/30">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-12">
+                    <h2 class="font-display text-3xl md:text-4xl font-bold text-white mb-4">为什么选择审小智伙伴计划</h2>
+                </div>
+
+                <div class="grid md:grid-cols-2 xl:grid-cols-4 gap-5">
+                    <div class="p-6 rounded-2xl bg-bg-card border border-white/5 text-center">
+                        <div
+                            class="w-14 h-14 rounded-2xl bg-accent-blue/15 text-accent-blue flex items-center justify-center text-2xl mx-auto mb-4">
+                            💰</div>
+                        <h4 class="text-lg font-bold text-white mb-2">收益可观</h4>
+                        <p class="text-sm text-gray-400 leading-6">高额分成，收益与贡献直接挂钩</p>
+                    </div>
+                    <div class="p-6 rounded-2xl bg-bg-card border border-white/5 text-center">
+                        <div
+                            class="w-14 h-14 rounded-2xl bg-accent-purple/15 text-accent-purple flex items-center justify-center text-2xl mx-auto mb-4">
+                            ⏱️</div>
+                        <h4 class="text-lg font-bold text-white mb-2">结算及时</h4>
+                        <p class="text-sm text-gray-400 leading-6">每月准时结算，收益清晰透明</p>
+                    </div>
+                    <div class="p-6 rounded-2xl bg-bg-card border border-white/5 text-center">
+                        <div
+                            class="w-14 h-14 rounded-2xl bg-accent-green/15 text-accent-green flex items-center justify-center text-2xl mx-auto mb-4">
+                            🔗</div>
+                        <h4 class="text-lg font-bold text-white mb-2">归属清晰</h4>
+                        <p class="text-sm text-gray-400 leading-6">90 天保护，成交后长期归属，续费继续享收益</p>
+                    </div>
+                    <div class="p-6 rounded-2xl bg-bg-card border border-white/5 text-center">
+                        <div
+                            class="w-14 h-14 rounded-2xl bg-accent-cyan/15 text-accent-cyan flex items-center justify-center text-2xl mx-auto mb-4">
+                            📦</div>
+                        <h4 class="text-lg font-bold text-white mb-2">工具齐全</h4>
+                        <p class="text-sm text-gray-400 leading-6">推广素材、培训支持、专属客服</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== 三步流程 ========== -->
+        <section class="py-16 px-6">
+            <div class="max-w-5xl mx-auto">
+                <div class="text-center mb-12">
+                    <h2 class="font-display text-3xl md:text-4xl font-bold text-white mb-4">三步完成入驻</h2>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="p-7 rounded-2xl bg-bg-card border border-white/5">
+                        <div
+                            class="w-10 h-10 rounded-full bg-gradient-brand flex items-center justify-center text-white font-bold mb-4">
+                            1</div>
+                        <h4 class="text-lg font-bold text-white mb-2">在线申请</h4>
+                        <p class="text-sm text-gray-400 leading-7">填写基本信息，选择伙伴类型，补充资源介绍与合作意向</p>
+                    </div>
+                    <div class="p-7 rounded-2xl bg-bg-card border border-white/5">
+                        <div
+                            class="w-10 h-10 rounded-full bg-gradient-brand flex items-center justify-center text-white font-bold mb-4">
+                            2</div>
+                        <h4 class="text-lg font-bold text-white mb-2">添加客服</h4>
+                        <p class="text-sm text-gray-400 leading-7">提交后弹出客服二维码，添加微信备注「伙伴申请 + 姓名」</p>
+                    </div>
+                    <div class="p-7 rounded-2xl bg-bg-card border border-white/5">
+                        <div
+                            class="w-10 h-10 rounded-full bg-gradient-brand flex items-center justify-center text-white font-bold mb-4">
+                            3</div>
+                        <h4 class="text-lg font-bold text-white mb-2">审核通过</h4>
+                        <p class="text-sm text-gray-400 leading-7">客服审核后获取专属推广链接，正式开启合作</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== 申请表单 + FAQ ========== -->
+        <section id="apply" class="py-16 px-6 bg-bg-card/30">
+            <div class="max-w-6xl mx-auto grid lg:grid-cols-[1.1fr_0.9fr] gap-8">
+
+                <!-- 左：申请表单 -->
+                <div class="p-8 rounded-3xl bg-bg-card border border-white/5">
+                    <div class="flex items-start justify-between gap-4 mb-6">
+                        <div>
+                            <h3 class="text-2xl font-bold text-white mb-2">提交合作申请</h3>
+                            <p class="text-sm text-gray-400">审核通过后将生成专属伙伴码，客服与短信同步通知。</p>
+                        </div>
+                        <span
+                            class="shrink-0 px-3 py-1.5 rounded-full bg-accent-blue/15 text-accent-blue text-xs border border-accent-blue/20">1-2
+                            个工作日</span>
+                    </div>
+
+                    <form id="channel-application-form" class="space-y-4" enctype="multipart/form-data">
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm text-gray-400 mb-2">伙伴类型 <span
+                                        class="text-red-400">*</span></label>
+                                <select name="partner_type" required
+                                    class="w-full px-4 py-3 rounded-xl bg-bg-dark border border-white/10 text-white focus:border-accent-blue focus:outline-none transition-colors">
+                                    <option value="referral">推荐型伙伴</option>
+                                    <option value="agency">代理型伙伴</option>
+                                    <option value="strategic">战略型伙伴</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm text-gray-400 mb-2">姓名 / 联系人 <span
+                                        class="text-red-400">*</span></label>
+                                <input type="text" name="applicant_name" maxlength="20" required placeholder="2-20 个字符"
+                                    class="w-full px-4 py-3 rounded-xl bg-bg-dark border border-white/10 text-white placeholder:text-gray-600 focus:border-accent-blue focus:outline-none transition-colors">
+                            </div>
+                        </div>
+
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm text-gray-400 mb-2">手机号 <span
+                                        class="text-red-400">*</span></label>
+                                <input type="tel" id="phone" name="phone" required placeholder="中国大陆手机号"
+                                    class="w-full px-4 py-3 rounded-xl bg-bg-dark border border-white/10 text-white placeholder:text-gray-600 focus:border-accent-blue focus:outline-none transition-colors">
+                            </div>
+                            <div>
+                                <label class="block text-sm text-gray-400 mb-2">验证码 <span
+                                        class="text-red-400">*</span></label>
+                                <div class="flex gap-2">
+                                    <input type="text" name="sms_code" required placeholder="6 位数字"
+                                        class="flex-1 min-w-0 px-4 py-3 rounded-xl bg-bg-dark border border-white/10 text-white placeholder:text-gray-600 focus:border-accent-blue focus:outline-none transition-colors">
+                                    <button type="button" id="channel-send-code-btn"
+                                        class="shrink-0 px-4 py-3 rounded-xl bg-accent-blue/15 text-accent-blue border border-accent-blue/30 hover:bg-accent-blue/25 transition-colors text-sm font-medium disabled:opacity-50 disabled:cursor-not-allowed">发送验证码</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm text-gray-400 mb-2">公司名称</label>
+                            <input type="text" name="company_name" placeholder="个人可填「无」；代理型 / 战略型建议填写公司主体"
+                                class="w-full px-4 py-3 rounded-xl bg-bg-dark border border-white/10 text-white placeholder:text-gray-600 focus:border-accent-blue focus:outline-none transition-colors">
+                        </div>
+
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm text-gray-400 mb-2">邮箱</label>
+                                <input type="email" name="email" placeholder="选填"
+                                    class="w-full px-4 py-3 rounded-xl bg-bg-dark border border-white/10 text-white placeholder:text-gray-600 focus:border-accent-blue focus:outline-none transition-colors">
+                            </div>
+                            <div>
+                                <label class="block text-sm text-gray-400 mb-2">所在城市</label>
+                                <input type="text" name="city" placeholder="选填"
+                                    class="w-full px-4 py-3 rounded-xl bg-bg-dark border border-white/10 text-white placeholder:text-gray-600 focus:border-accent-blue focus:outline-none transition-colors">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm text-gray-400 mb-2">微信号</label>
+                            <input type="text" name="wechat_id" placeholder="便于审核与后续沟通"
+                                class="w-full px-4 py-3 rounded-xl bg-bg-dark border border-white/10 text-white placeholder:text-gray-600 focus:border-accent-blue focus:outline-none transition-colors">
+                        </div>
+
+                        <div>
+                            <label class="block text-sm text-gray-400 mb-2">自身介绍 <span
+                                    class="text-red-400">*</span></label>
+                            <textarea name="resource_summary" maxlength="200" required rows="3"
+                                placeholder="请简述个人 / 公司背景、客户资源、资源优势（200 字以内）"
+                                class="w-full px-4 py-3 rounded-xl bg-bg-dark border border-white/10 text-white placeholder:text-gray-600 focus:border-accent-blue focus:outline-none transition-colors resize-none"></textarea>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm text-gray-400 mb-2">合作意向</label>
+                            <textarea name="cooperation_plan" rows="2" placeholder="代理型 / 战略型建议填写：预计触达客户、合作周期、销售方式等"
+                                class="w-full px-4 py-3 rounded-xl bg-bg-dark border border-white/10 text-white placeholder:text-gray-600 focus:border-accent-blue focus:outline-none transition-colors resize-none"></textarea>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm text-gray-400 mb-2">资质文件</label>
+                            <input type="file" name="attachment" accept=".pdf,.png,.jpg,.jpeg,.doc,.docx"
+                                class="w-full px-4 py-3 rounded-xl bg-bg-dark border border-white/10 text-white text-sm file:mr-3 file:px-4 file:py-1.5 file:rounded-lg file:border-0 file:bg-accent-blue/15 file:text-accent-blue file:cursor-pointer hover:file:bg-accent-blue/25">
+                            <p class="text-xs text-gray-500 mt-2">支持 PDF / 图片 / Word，单个文件 ≤ 5MB；代理型、战略型建议上传营业执照或合作方案。
+                            </p>
+                        </div>
+
+                        <div
+                            class="px-4 py-3 rounded-xl bg-accent-blue/5 border border-accent-blue/15 text-sm text-gray-400 leading-6">
+                            提交后将弹出客服二维码。添加时请备注 <span class="text-white font-semibold">伙伴申请 +
+                                姓名</span>，审核通过后发放专属推广链接与伙伴码。
+                        </div>
+
+                        <button id="channel-submit-btn" type="submit"
+                            class="w-full py-3.5 rounded-xl bg-gradient-brand text-white font-semibold shadow-brand hover:shadow-elevated transition-all duration-300 hover:scale-[1.01] disabled:opacity-50 disabled:cursor-not-allowed">提交合作申请</button>
+                    </form>
+
+                    <div id="channel-success-box"
+                        class="hidden mt-4 px-4 py-4 rounded-xl bg-accent-green/10 border border-accent-green/20 text-accent-green text-sm">
+                        ✅ 申请已提交成功，请继续添加客服微信，完成后续审核流程。
+                    </div>
+                </div>
+
+                <!-- 右：FAQ -->
+                <div class="space-y-4">
+                    <div class="p-7 rounded-3xl bg-bg-card border border-white/5">
+                        <h3 class="text-xl font-bold text-white mb-5">常见问题</h3>
+                        <div class="space-y-2">
+                            <details class="group">
+                                <summary
+                                    class="flex items-center justify-between cursor-pointer py-3 text-white font-medium hover:text-accent-blue transition-colors list-none">
+                                    成为伙伴需要费用吗？
+                                    <svg class="w-4 h-4 transition-transform group-open:rotate-180" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2">
+                                        <polyline points="6 9 12 15 18 9" />
+                                    </svg>
+                                </summary>
+                                <p class="pb-3 text-sm text-gray-400 leading-7">完全免费，无需任何押金或加盟费。</p>
+                            </details>
+                            <div class="h-px bg-white/5"></div>
+                            <details class="group">
+                                <summary
+                                    class="flex items-center justify-between cursor-pointer py-3 text-white font-medium hover:text-accent-blue transition-colors list-none">
+                                    收益如何结算？多久一次？
+                                    <svg class="w-4 h-4 transition-transform group-open:rotate-180" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2">
+                                        <polyline points="6 9 12 15 18 9" />
+                                    </svg>
+                                </summary>
+                                <p class="pb-3 text-sm text-gray-400 leading-7">每月结算一次，次月 16 日前支付上月已确认收益，支持对公转账或个人银行卡。
+                                </p>
+                            </details>
+                            <div class="h-px bg-white/5"></div>
+                            <details class="group">
+                                <summary
+                                    class="flex items-center justify-between cursor-pointer py-3 text-white font-medium hover:text-accent-blue transition-colors list-none">
+                                    客户归属如何保障？
+                                    <svg class="w-4 h-4 transition-transform group-open:rotate-180" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2">
+                                        <polyline points="6 9 12 15 18 9" />
+                                    </svg>
+                                </summary>
+                                <p class="pb-3 text-sm text-gray-400 leading-7">客户通过您的专属链接注册后，系统自动建立归属关系。未成交有效期 90
+                                    天；一旦成交，归属长期有效，后续续费与增购继续享有对应收益。</p>
+                            </details>
+                            <div class="h-px bg-white/5"></div>
+                            <details class="group">
+                                <summary
+                                    class="flex items-center justify-between cursor-pointer py-3 text-white font-medium hover:text-accent-blue transition-colors list-none">
+                                    没有销售经验能做吗？
+                                    <svg class="w-4 h-4 transition-transform group-open:rotate-180" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2">
+                                        <polyline points="6 9 12 15 18 9" />
+                                    </svg>
+                                </summary>
+                                <p class="pb-3 text-sm text-gray-400 leading-7">
+                                    可以。推荐型伙伴只需分享链接和提供客户线索，后续由我们的销售团队跟进，无需您亲自销售。</p>
+                            </details>
+                            <div class="h-px bg-white/5"></div>
+                            <details class="group">
+                                <summary
+                                    class="flex items-center justify-between cursor-pointer py-3 text-white font-medium hover:text-accent-blue transition-colors list-none">
+                                    成为伙伴后有哪些支持？
+                                    <svg class="w-4 h-4 transition-transform group-open:rotate-180" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2">
+                                        <polyline points="6 9 12 15 18 9" />
+                                    </svg>
+                                </summary>
+                                <p class="pb-3 text-sm text-gray-400 leading-7">提供专属推广链接 /
+                                    二维码、推广素材（海报、文案）、线上培训、销售话术库、客户案例集、专属服务群等。</p>
+                            </details>
+                            <div class="h-px bg-white/5"></div>
+                            <details class="group">
+                                <summary
+                                    class="flex items-center justify-between cursor-pointer py-3 text-white font-medium hover:text-accent-blue transition-colors list-none">
+                                    个人收益需要缴税吗？
+                                    <svg class="w-4 h-4 transition-transform group-open:rotate-180" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2">
+                                        <polyline points="6 9 12 15 18 9" />
+                                    </svg>
+                                </summary>
+                                <p class="pb-3 text-sm text-gray-400 leading-7">个人伙伴通过银行卡结算时，我们会依法代扣个人所得税，您实际到手金额为税后。
+                                </p>
+                            </details>
+                            <div class="h-px bg-white/5"></div>
+                            <details class="group">
+                                <summary
+                                    class="flex items-center justify-between cursor-pointer py-3 text-white font-medium hover:text-accent-blue transition-colors list-none">
+                                    审核需要多久？
+                                    <svg class="w-4 h-4 transition-transform group-open:rotate-180" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2">
+                                        <polyline points="6 9 12 15 18 9" />
+                                    </svg>
+                                </summary>
+                                <p class="pb-3 text-sm text-gray-400 leading-7">在线提交申请并添加客服微信后，客服将在 1-2 个工作日内完成审核并通知您。
+                                </p>
+                            </details>
+                            <div class="h-px bg-white/5"></div>
+                            <details class="group">
+                                <summary
+                                    class="flex items-center justify-between cursor-pointer py-3 text-white font-medium hover:text-accent-blue transition-colors list-none">
+                                    不同伙伴类型分成比例有何区别？
+                                    <svg class="w-4 h-4 transition-transform group-open:rotate-180" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2">
+                                        <polyline points="6 9 12 15 18 9" />
+                                    </svg>
+                                </summary>
+                                <p class="pb-3 text-sm text-gray-400 leading-7">具体比例会根据您的伙伴类型与贡献程度，在审核通过后一对一告知，确保公平合理。
+                                </p>
+                            </details>
+                        </div>
+                    </div>
+
+                    <div
+                        class="p-6 rounded-3xl bg-gradient-to-br from-accent-blue/10 to-accent-purple/10 border border-white/5 text-center">
+                        <h4 class="text-white font-semibold mb-1">还有其他问题？</h4>
+                        <p class="text-sm text-gray-400 mb-4">添加渠道顾问微信，一对一解答合作细节</p>
+                        <div class="inline-block p-3 rounded-2xl bg-white cursor-zoom-in hover:scale-[1.02] transition-transform"
+                            role="button" tabindex="0" aria-label="点击放大渠道顾问二维码"
+                            onclick="QRModal.open({title:'扫码添加渠道顾问',description:'添加时请备注「伙伴申请 + 姓名」，我们会尽快审核联系您',imageUrl:'/www-assets/sop/sop2-presale.png'})"
+                            onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}">
+                            <img src="/www-assets/sop/sop2-presale.png" loading="lazy" alt="渠道顾问二维码"
+                                class="w-44 h-44 object-contain mx-auto">
+                        </div>
+                        <p class="text-xs text-gray-500 mt-3">微信扫一扫 · 备注「伙伴申请 + 姓名」</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="py-12 px-6 border-t border-white/5">
+        <div class="max-w-6xl mx-auto text-center">
+            <div class="flex items-center justify-center gap-3 mb-4">
+                <img src="/assets/logo-new.png" alt="审小智" class="w-8 h-8 rounded-lg">
+                <span class="font-songti font-bold text-white">审小智 OpenCPAi</span>
+            </div>
+            <p class="text-sm text-gray-500 mb-4">审小智 OpenCPAi · 懂审计，更懂你</p>
+            <div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-gray-600">
+                <a href="/" class="hover:text-gray-400 transition-colors">官网首页</a>
+                <a href="/help/" class="hover:text-gray-400 transition-colors">帮助中心</a>
+                <a href="/custom/" class="hover:text-gray-400 transition-colors">定制服务</a>
+                <a href="/knowledge/" class="hover:text-gray-400 transition-colors">知识库</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/js/qr-modal.js"></script>
+    <script src="/js/channel-landing.js"></script>
+    <script src="/js/channel-auth-state.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>下载审小智 | OpenCPAi</title>
+    <meta name="description" content="下载审小智桌面客户端，获得更流畅的审计底稿生成体验">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+    <link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- 全局主题系统 -->
+    <link rel="stylesheet" href="/css/theme.css">
+
+    <!-- Tailwind CSS -->
+    <script src="/js/tailwind.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'bg-dark': 'var(--bg-base)',
+                        'accent-blue': 'var(--brand-primary)',
+                        'accent-purple': 'var(--brand-secondary)',
+                    },
+                    fontFamily: { 'inter': ['Inter', 'system-ui', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-bg-dark text-gray-100 font-inter antialiased min-h-screen">
+
+    <!-- Header -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-bg-dark/80 backdrop-blur-md border-b border-white/5">
+        <nav class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+            <a href="/" class="flex items-center gap-3">
+                <img class="w-10 h-10 rounded-xl" src="/assets/logo-new.png" alt="审小智">
+                <span class="text-lg font-bold font-songti text-white">审小智</span>
+                <span class="text-sm font-medium text-gray-400">OpenCPAi</span>
+            </a>
+            <div class="flex items-center gap-4">
+                <a href="/chat/" class="px-5 py-2.5 bg-gradient-to-r from-accent-blue to-accent-purple rounded-lg font-medium 
+                          hover:opacity-90 transition-opacity">立即体验</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="pt-32 pb-20 px-6">
+        <div class="max-w-4xl mx-auto">
+
+            <!-- Hero -->
+            <div class="text-center mb-16">
+                <img src="/assets/logo-new.png" alt="审小智"
+                    class="w-20 h-20 rounded-2xl mx-auto mb-8 shadow-2xl shadow-accent-purple/30">
+                <h1 class="text-4xl md:text-5xl font-bold mb-4">
+                    <span class="bg-gradient-to-r from-white to-gray-400 bg-clip-text text-transparent">下载审小智</span>
+                </h1>
+                <p class="text-lg text-gray-400 max-w-xl mx-auto">
+                    桌面客户端，享受更流畅的审计底稿生成体验
+                </p>
+            </div>
+
+            <!-- ===== 推荐下载卡片 (根据平台自动切换) ===== -->
+            <div class="max-w-lg mx-auto mb-8" id="recommended-card">
+                <div
+                    class="bg-white/5 border border-white/10 rounded-2xl p-8 text-center hover:border-white/20 transition-colors">
+                    <!-- 平台图标 -->
+                    <div id="rec-icon"
+                        class="w-16 h-16 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center mx-auto mb-6">
+                        <!-- Windows 图标 (默认) -->
+                        <svg id="rec-icon-win" class="w-8 h-8 text-blue-400" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801" />
+                        </svg>
+                        <!-- macOS 图标 (隐藏) -->
+                        <svg id="rec-icon-mac" class="w-8 h-8 text-gray-300 hidden" viewBox="0 0 24 24"
+                            fill="currentColor">
+                            <path
+                                d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z" />
+                        </svg>
+                    </div>
+
+                    <h2 id="rec-title" class="text-xl font-bold mb-2">Windows 桌面版</h2>
+                    <p id="rec-subtitle" class="text-gray-400 text-sm mb-1">Windows 10 / 11</p>
+                    <p id="rec-size" class="text-gray-500 text-xs mb-6">正在获取版本信息...</p>
+
+                    <!-- 推荐平台的下载按钮 -->
+                    <a href="/api/download/desktop-app" id="rec-download-btn"
+                        class="inline-flex items-center gap-2 px-8 py-3 bg-gradient-to-r from-accent-blue to-accent-purple rounded-xl font-medium text-white hover:opacity-90 transition-all shadow-lg shadow-accent-purple/25 text-lg">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                        </svg>
+                        <span id="rec-btn-text">下载 Windows 版</span>
+                    </a>
+
+                    <p class="text-gray-500 text-xs mt-4" id="rec-version"></p>
+                </div>
+            </div>
+
+            <!-- ===== 其他平台入口 ===== -->
+            <div class="max-w-lg mx-auto text-center mb-16">
+                <p id="other-platform-hint" class="text-gray-500 text-sm hidden">
+                    也可下载
+                    <a id="other-platform-link" href="#"
+                        class="text-gray-400 hover:text-white underline underline-offset-4 transition-colors"></a>
+                </p>
+            </div>
+
+            <!-- ===== 版本选择 (云端版 + 局域网版) ===== -->
+            <div class="max-w-3xl mx-auto mb-16" id="editions-section" style="display: none;">
+                <h2 class="text-lg font-bold mb-6 text-center text-gray-300">选择版本</h2>
+                <div class="grid md:grid-cols-2 gap-4" id="editions-grid">
+                    <!-- 云端版 -->
+                    <div class="bg-white/5 border border-white/10 rounded-xl p-6 hover:border-white/20 transition-colors"
+                        id="edition-card-cloud">
+                        <div class="flex items-center gap-3 mb-3">
+                            <div
+                                class="w-10 h-10 rounded-lg bg-blue-500/10 border border-blue-500/20 flex items-center justify-center flex-shrink-0">
+                                <svg class="w-5 h-5 text-blue-400" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="font-medium text-sm">☁️ 云端版</h3>
+                                <p class="text-gray-500 text-xs">连接公网服务器</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-400 text-xs mb-4">适合个人用户和小型团队, 通过互联网使用审小智云端服务。</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-gray-500 text-xs" id="edition-cloud-info">-</span>
+                            <a href="#" id="edition-cloud-btn"
+                                class="px-4 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-sm font-medium transition-colors">
+                                下载
+                            </a>
+                        </div>
+                    </div>
+                    <!-- 局域网版 -->
+                    <div class="bg-white/5 border border-white/10 rounded-xl p-6 hover:border-white/20 transition-colors"
+                        id="edition-card-lan">
+                        <div class="flex items-center gap-3 mb-3">
+                            <div
+                                class="w-10 h-10 rounded-lg bg-green-500/10 border border-green-500/20 flex items-center justify-center flex-shrink-0">
+                                <svg class="w-5 h-5 text-green-400" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="font-medium text-sm">🏠 局域网版</h3>
+                                <p class="text-gray-500 text-xs">连接内网服务器</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-400 text-xs mb-4">适合事务所内部署, 连接局域网内的审小智服务器, 数据不出内网。</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-gray-500 text-xs" id="edition-lan-info">-</span>
+                            <a href="#" id="edition-lan-btn"
+                                class="px-4 py-1.5 rounded-lg bg-green-500/10 border border-green-500/20 hover:bg-green-500/20 text-sm font-medium text-green-400 transition-colors">
+                                下载
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== 全部平台 ===== -->
+            <div class="max-w-3xl mx-auto mb-16">
+                <h2 class="text-lg font-bold mb-6 text-center text-gray-300">全部平台</h2>
+                <div class="grid md:grid-cols-2 gap-4" id="all-platforms">
+                    <!-- Windows -->
+                    <div class="bg-white/5 border border-white/10 rounded-xl p-5 flex items-center gap-4 hover:border-white/20 transition-colors"
+                        id="platform-card-windows">
+                        <div
+                            class="w-12 h-12 rounded-lg bg-blue-500/10 border border-blue-500/20 flex items-center justify-center flex-shrink-0">
+                            <svg class="w-6 h-6 text-blue-400" viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801" />
+                            </svg>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <h3 class="font-medium text-sm">Windows</h3>
+                            <p class="text-gray-500 text-xs" id="plat-win-info">Windows 10 / 11</p>
+                        </div>
+                        <a href="/api/download/desktop-app?platform=windows" id="plat-win-btn"
+                            class="px-4 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-sm font-medium transition-colors flex-shrink-0">
+                            下载
+                        </a>
+                    </div>
+                    <!-- macOS -->
+                    <div class="bg-white/5 border border-white/10 rounded-xl p-5 flex items-center gap-4 hover:border-white/20 transition-colors"
+                        id="platform-card-macos">
+                        <div
+                            class="w-12 h-12 rounded-lg bg-gray-500/10 border border-gray-500/20 flex items-center justify-center flex-shrink-0">
+                            <svg class="w-6 h-6 text-gray-300" viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z" />
+                            </svg>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <h3 class="font-medium text-sm">macOS</h3>
+                            <p class="text-gray-500 text-xs" id="plat-mac-info">macOS 10.15+</p>
+                        </div>
+                        <span id="plat-mac-btn"
+                            class="px-4 py-1.5 rounded-lg bg-white/5 text-gray-500 text-sm font-medium flex-shrink-0 cursor-default">
+                            即将推出
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Features -->
+            <div class="grid md:grid-cols-3 gap-6 mt-16 max-w-3xl mx-auto">
+                <div class="text-center p-6">
+                    <div class="text-2xl mb-3">🖥️</div>
+                    <h3 class="font-medium mb-1">原生体验</h3>
+                    <p class="text-sm text-gray-500">独立窗口，不占浏览器标签</p>
+                </div>
+                <div class="text-center p-6">
+                    <div class="text-2xl mb-3">⚡</div>
+                    <h3 class="font-medium mb-1">快速启动</h3>
+                    <p class="text-sm text-gray-500">双击图标即可使用，支持开机自启</p>
+                </div>
+                <div class="text-center p-6">
+                    <div class="text-2xl mb-3">🔒</div>
+                    <h3 class="font-medium mb-1">安全可靠</h3>
+                    <p class="text-sm text-gray-500">无痕模式，财务数据不留存</p>
+                </div>
+            </div>
+
+            <!-- FAQ -->
+            <div class="max-w-2xl mx-auto mt-16">
+                <h2 class="text-lg font-bold mb-6 text-center text-gray-300">常见问题</h2>
+                <div class="space-y-4">
+                    <details class="bg-white/5 border border-white/10 rounded-xl p-4 group">
+                        <summary class="cursor-pointer font-medium text-gray-300 group-open:mb-2">桌面版和网页版有什么区别？
+                        </summary>
+                        <p class="text-sm text-gray-400">功能完全一致。桌面版提供独立窗口体验，不占浏览器标签，支持开机自启动。</p>
+                    </details>
+                    <details class="bg-white/5 border border-white/10 rounded-xl p-4 group">
+                        <summary class="cursor-pointer font-medium text-gray-300 group-open:mb-2">支持哪些操作系统？</summary>
+                        <p class="text-sm text-gray-400">已支持 Windows 10 / 11。macOS 版即将推出。</p>
+                    </details>
+                    <details class="bg-white/5 border border-white/10 rounded-xl p-4 group">
+                        <summary class="cursor-pointer font-medium text-gray-300 group-open:mb-2">安装需要管理员权限吗？</summary>
+                        <p class="text-sm text-gray-400">不需要。安装程序默认安装到用户目录，无需管理员权限。</p>
+                    </details>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/5 py-8 px-6 text-center text-gray-500 text-sm">
+        <p>© 2026 审小智 OpenCPAi 懂审计，更懂你。释放审计工作的专业价值。</p>
+    </footer>
+
+    <script>
+            (function () {
+                // ───── 平台检测 ─────
+                const ua = navigator.userAgent || '';
+                const isMac = /Macintosh|Mac OS/i.test(ua);
+                const platform = isMac ? 'macos' : 'windows';
+
+                const PLATFORM_LABELS = {
+                    windows: { title: 'Windows 桌面版', subtitle: 'Windows 10 / 11', btnText: '下载 Windows 版' },
+                    macos: { title: 'macOS 桌面版', subtitle: 'macOS 10.15 Catalina+', btnText: '下载 macOS 版' },
+                };
+
+                // ───── 获取多平台安装包信息 ─────
+                fetch('/api/download/desktop-app/info')
+                    .then(r => r.json())
+                    .then(info => {
+                        const platforms = info.platforms || {};
+                        const detected = info.detected_platform || platform;
+                        const recPlatform = platforms[detected] || info;
+                        const labels = PLATFORM_LABELS[detected] || PLATFORM_LABELS.windows;
+                        // 预先计算云端版 URL（优先使用）
+                        const detectedEditions = (info.editions || {})[detected] || (info.editions || {})['windows'] || {};
+                        const cloudEdition = detectedEditions['cloud'];
+
+                        // === 推荐卡片 ===
+                        if (recPlatform && recPlatform.available) {
+                            document.getElementById('rec-title').textContent = labels.title;
+                            document.getElementById('rec-subtitle').textContent = labels.subtitle;
+                            // 优先展示云端版信息
+                            const displayEd = (cloudEdition && cloudEdition.available) ? cloudEdition : recPlatform;
+                            document.getElementById('rec-size').textContent =
+                                displayEd.size_mb + ' MB · ' + labels.subtitle;
+                            document.getElementById('rec-version').textContent = 'v' + displayEd.version;
+                            document.getElementById('rec-btn-text').textContent = labels.btnText;
+                            // 默认下载云端版（EXE 安装包）
+                            document.getElementById('rec-download-btn').href =
+                                (cloudEdition && cloudEdition.available) ? cloudEdition.download_url : recPlatform.download_url;
+
+                            // 切换图标
+                            if (detected === 'macos') {
+                                document.getElementById('rec-icon-win').classList.add('hidden');
+                                document.getElementById('rec-icon-mac').classList.remove('hidden');
+                                document.getElementById('rec-icon').className =
+                                    'w-16 h-16 rounded-xl bg-gray-500/10 border border-gray-500/20 flex items-center justify-center mx-auto mb-6';
+                            }
+                        } else if (detected === 'macos') {
+                            // Mac 用户但没有 macOS 安装包，显示 Windows 推荐
+                            const winInfo = platforms['windows'];
+                            if (winInfo && winInfo.available) {
+                                document.getElementById('rec-size').textContent =
+                                    winInfo.size_mb + ' MB · Windows 10 / 11';
+                                document.getElementById('rec-version').textContent = 'v' + winInfo.version;
+                                document.getElementById('rec-download-btn').href = winInfo.download_url;
+                            }
+                            // macOS 即将推出提示
+                            document.getElementById('rec-title').textContent = 'Windows 桌面版';
+                            document.getElementById('rec-subtitle').textContent =
+                                'macOS 版即将推出，目前可下载 Windows 版';
+                        } else {
+                            document.getElementById('rec-size').textContent = '安装包准备中...';
+                            document.getElementById('rec-download-btn').classList.add('opacity-50', 'pointer-events-none');
+                        }
+
+                        // === 其他平台链接 ===
+                        const otherPlatform = detected === 'macos' ? 'windows' : 'macos';
+                        const otherInfo = platforms[otherPlatform];
+                        const otherHint = document.getElementById('other-platform-hint');
+                        const otherLink = document.getElementById('other-platform-link');
+                        if (otherInfo && otherInfo.available && otherHint && otherLink) {
+                            otherLink.textContent = otherPlatform === 'macos' ? 'macOS 版' : 'Windows 版';
+                            otherLink.href = otherInfo.download_url;
+                            otherHint.classList.remove('hidden');
+                        }
+
+                        // === 全部平台卡片 ===
+                        // Windows
+                        const winData = platforms['windows'];
+                        if (winData && winData.available) {
+                            const winCloudEd = (info.editions && info.editions['windows'] && info.editions['windows']['cloud']);
+                            const winDisplay = (winCloudEd && winCloudEd.available) ? winCloudEd : winData;
+                            document.getElementById('plat-win-info').textContent =
+                                'v' + winDisplay.version + ' · ' + winDisplay.size_mb + ' MB';
+                            // 全部平台卡片也默认下载云端版
+                            document.getElementById('plat-win-btn').href =
+                                (winCloudEd && winCloudEd.available) ? winCloudEd.download_url : winData.download_url;
+                        }
+
+                        // macOS
+                        const macData = platforms['macos'];
+                        if (macData && macData.available) {
+                            document.getElementById('plat-mac-info').textContent =
+                                'v' + macData.version + ' · ' + macData.size_mb + ' MB';
+                            const macBtn = document.getElementById('plat-mac-btn');
+                            // 替换为可点击的下载链接
+                            const newBtn = document.createElement('a');
+                            newBtn.href = macData.download_url;
+                            newBtn.className = 'px-4 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-sm font-medium transition-colors flex-shrink-0';
+                            newBtn.textContent = '下载';
+                            macBtn.replaceWith(newBtn);
+                        }
+
+                        // 高亮当前平台卡片
+                        const currentCard = document.getElementById('platform-card-' + detected);
+                        if (currentCard) {
+                            currentCard.classList.add('border-accent-blue/30', 'bg-accent-blue/5');
+                            currentCard.classList.remove('border-white/10');
+                        }
+
+                        // === 版本选择 (editions) ===
+                        const editions = detectedEditions;
+                        const editionKeys = Object.keys(editions);
+                        if (editionKeys.length > 1) {
+                            // 有多个版本时显示版本选择区域
+                            document.getElementById('editions-section').style.display = '';
+
+                            // 云端版
+                            const cloudEd = editions['cloud'];
+                            if (cloudEd) {
+                                document.getElementById('edition-cloud-info').textContent =
+                                    'v' + cloudEd.version + ' · ' + cloudEd.size_mb + ' MB';
+                                document.getElementById('edition-cloud-btn').href = cloudEd.download_url;
+                            } else {
+                                document.getElementById('edition-card-cloud').style.display = 'none';
+                            }
+
+                            // 局域网版
+                            const lanEd = editions['lan'];
+                            if (lanEd) {
+                                document.getElementById('edition-lan-info').textContent =
+                                    'v' + lanEd.version + ' · ' + lanEd.size_mb + ' MB';
+                                document.getElementById('edition-lan-btn').href = lanEd.download_url;
+                            } else {
+                                document.getElementById('edition-card-lan').style.display = 'none';
+                            }
+                        }
+                    })
+                    .catch(() => {
+                        document.getElementById('rec-size').textContent = '';
+                    });
+            })();
+    </script>
+</body>
+
+</html>

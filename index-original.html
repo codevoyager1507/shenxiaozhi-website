@@ -1,0 +1,1256 @@
+<!DOCTYPE html>
+<!--
+  ================================================================
+  ⚠️  架构守护警告 — 请在修改前完整阅读
+  ================================================================
+  此文件是 8088 Chat 模式的主入口页 (www/index.html)。
+  文件当前规模已达上限，禁止在此文件内继续堆加任何代码。
+
+  强制规则：
+  ① 禁止在此文件中内联任何 <script> 逻辑块
+  ② 禁止在此文件中内联任何 <style> 样式块
+  ③ 禁止在此文件中直接写大段 HTML 功能模板
+  ④ 所有新增 JS 逻辑必须创建独立模块放到 js/ 目录
+  ⑤ 所有新增样式必须放到 css/styles.css 或新建 css/xxx.css
+  ⑥ 每个新模块文件必须有顶部职责注释
+
+  违规后果：每次内联堆代码都会让文件失控，调试成本指数级上升。
+  详见目录规范: www/README.md
+  ================================================================
+-->
+<html lang="zh-CN" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>审小智 OpenCPAi | 懂审计，更懂你</title>
+
+    <!-- SEO -->
+    <meta name="description"
+        content="审小智 OpenCPAi — 用AI技术解放审计人的双手，把重复工作交给机器，把专业判断留给人。审计底稿3分钟生成、智能预审、税审鉴证、财税咨询一站式AI解决方案">
+    <meta name="keywords" content="审小智,OpenCPAi,AI审计,审计自动化,审计底稿,智能预审,会计师事务所,审计助手">
+    <meta name="author" content="联信智擎（深圳）科技有限公司">
+
+    <!-- Canonical -->
+    <link rel="canonical" href="https://www.opencpai.com/">
+
+    <!-- Organization JSON-LD -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "审小智 OpenCPAi",
+      "alternateName": "OpenCPAi",
+      "url": "https://www.opencpai.com",
+      "logo": "https://www.opencpai.com/assets/logo.svg",
+      "description": "审小智 OpenCPAi 是面向会计师事务所的AI审计助手，提供审计底稿自动生成、智能预审、税审鉴证等一站式AI解决方案。",
+      "foundingLocation": {
+        "@type": "Place",
+        "name": "深圳"
+      },
+      "sameAs": [
+        "https://www.opencpai.com"
+      ]
+    }
+    </script>
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="审小智 OpenCPAi | 懂审计，更懂你">
+    <meta property="og:description" content="审小智 — 懂审计，更懂你。用AI技术解放审计人的双手，让财税工作回归价值本身。">
+    <meta property="og:image" content="https://www.opencpai.com/assets/og-image.png">
+    <meta property="og:url" content="https://www.opencpai.com">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Serif+SC:wght@600;700;900&display=swap"
+        rel="stylesheet">
+
+    <!-- 全局主题系统 -->
+    <link rel="stylesheet" href="css/theme.css">
+    <!-- 浅色主题全局适配 -->
+    <link rel="stylesheet" href="css/light-mode.css?v=20260527">
+
+    <!-- Tailwind CSS -->
+    <script src="/js/tailwind.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'bg-dark': 'var(--bg-base)',
+                        'bg-card': 'var(--bg-secondary)',
+                        'bg-chat': 'var(--bg-primary)',
+                        'accent-blue': 'var(--brand-primary)',
+                        'accent-purple': 'var(--brand-secondary)',
+                        'accent-green': 'var(--color-success)',
+                        'accent-cyan': 'var(--brand-cyan)',
+                    },
+                    fontFamily: {
+                        'inter': ['Inter', 'system-ui', 'sans-serif'],
+                        'display': ['"Noto Serif SC"', 'Georgia', 'serif'],
+                        'songti': ['"宋体"', 'SimSun', '"Noto Serif SC"', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="css/styles.css">
+    <!-- 首页专用样式 -->
+    <link rel="stylesheet" href="css/homepage.css">
+    <!-- SOP 服务入口样式 -->
+    <link rel="stylesheet" href="css/sop.css">
+</head>
+
+<body class="bg-bg-dark text-gray-100 font-inter antialiased">
+
+    <!-- ========== HEADER ========== -->
+    <header id="header" class="fixed top-0 left-0 right-0 z-50 bg-bg-dark/90 backdrop-blur-lg border-b border-white/5">
+        <nav class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+            <!-- Logo -->
+            <a href="#" class="flex items-center gap-3">
+                <img class="w-10 h-10 rounded-xl" src="/assets/favicon-256.png" alt="审小智">
+                <div class="flex flex-col leading-tight">
+                    <span class="text-lg font-songti font-bold text-white">审小智</span>
+                    <span class="text-xs text-gray-500 font-medium tracking-wide">OpenCPAi</span>
+                </div>
+            </a>
+
+            <!-- Navigation -->
+            <div class="hidden md:flex items-center gap-8">
+                <a href="#products" class="text-gray-400 hover:text-white transition-colors">产品</a>
+                <a href="#pricing" class="text-gray-400 hover:text-white transition-colors">定价</a>
+                <a href="#security" class="text-gray-400 hover:text-white transition-colors">安全</a>
+                <a href="#about" class="text-gray-400 hover:text-white transition-colors">关于</a>
+                <a href="/custom/" class="text-gray-400 hover:text-white transition-colors">定制</a>
+                <a href="/knowledge/" class="text-gray-400 hover:text-white transition-colors" target="_blank">知识库</a>
+                <a href="/channel/" class="text-gray-400 hover:text-white transition-colors">代理</a>
+                <a href="https://edu.opencpai.com" target="_blank"
+                    class="relative text-gray-400 hover:text-white transition-colors inline-flex items-center gap-1">
+                    教育版
+                    <span
+                        class="inline-flex items-center justify-center px-1.5 py-0.5 text-[10px] font-bold leading-none text-white bg-gradient-to-r from-pink-500 to-orange-500 rounded">NEW</span>
+                </a>
+            </div>
+
+            <!-- CTA: 下载 + 登录 + 开始体验 -->
+            <div class="flex items-center gap-3">
+                <a href="/api/download/desktop-app" id="home-download-btn"
+                    class="hidden md:flex items-center gap-1.5 px-4 py-2 border border-white/20 rounded-lg text-gray-300 hover:text-white hover:border-white/40 transition-all font-medium">
+                    <!-- Windows -->
+                    <svg id="home-dl-icon-win" class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                        <path
+                            d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801" />
+                    </svg>
+                    <!-- macOS -->
+                    <svg id="home-dl-icon-mac" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="currentColor">
+                        <path
+                            d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z" />
+                    </svg>
+                    <span id="home-dl-text">下载电脑版</span>
+                </a>
+                <!-- 未登录态 -->
+                <!-- 🌓 深色/浅色切换 -->
+                <button id="theme-toggle-btn" onclick="ThemeManager.toggle(); updateThemeIcon()" title="切换主题"
+                    class="w-8 h-8 rounded-full border border-white/20 hover:border-white/40 hover:bg-white/5 flex items-center justify-center text-gray-300 hover:text-white transition-all">
+                    <svg id="theme-icon-dark" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+                    </svg>
+                    <svg id="theme-icon-light" class="w-4 h-4 hidden" fill="none" stroke="currentColor"
+                        viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707M17.657 17.657l-.707-.707M6.343 6.343l-.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z" />
+                    </svg>
+                </button>
+                <a href="/auth/login.html" id="home-login-btn"
+                    class="px-4 py-2 text-gray-400 hover:text-white transition-colors font-medium">
+                    登录
+                </a>
+                <a href="/chat/" id="home-try-btn" class="px-5 py-2.5 bg-gradient-brand rounded-lg font-medium text-white
+                          shadow-brand hover:shadow-elevated transition-all duration-300 hover:scale-[1.02]">
+                    免费试用
+                </a>
+                <!-- 已登录态（默认隐藏） -->
+                <a href="/chat/" id="home-workspace-btn" class="hidden px-5 py-2.5 bg-gradient-brand rounded-lg font-medium text-white
+                          shadow-brand hover:shadow-elevated transition-all duration-300 hover:scale-[1.02]">
+                    进入工作台
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- ========== MAIN CONTENT ========== -->
+    <main>
+
+        <!-- ========== HERO SECTION — 智审无界 ========== -->
+        <section id="hero" class="pt-32 pb-20 relative overflow-hidden">
+            <!-- Background Glow -->
+            <div class="absolute top-20 right-[10%] w-72 h-72 bg-accent-blue/10 rounded-full blur-3xl"></div>
+            <div class="absolute bottom-10 left-[5%] w-56 h-56 bg-accent-cyan/10 rounded-full blur-3xl"></div>
+            <div class="absolute top-1/2 left-1/3 w-40 h-40 bg-accent-purple/10 rounded-full blur-3xl"></div>
+
+            <div class="max-w-4xl mx-auto px-6 py-20 relative z-10">
+                <!-- Vision Badge — Lovable 风格 sparkle 标签 -->
+                <div
+                    class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-accent-blue/10 border border-accent-blue/20 mb-8">
+                    <svg class="w-4 h-4 text-accent-blue" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path
+                            d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" />
+                        <path d="M20 3v4" />
+                        <path d="M22 5h-4" />
+                    </svg>
+                    <span class="text-sm font-medium text-accent-blue">AI智能审计作业平台</span>
+                </div>
+
+                <!-- Main Headline — 居中大气排布 -->
+                <div class="hero-brand-block mb-12">
+                    <img class="hero-logo-img" src="/assets/favicon-256.png" alt="审小智">
+                    <div class="hero-brand-text">
+                        <h1 class="hero-title font-songti">审小智</h1>
+                        <p class="hero-subtitle">OpenCPAi</p>
+                    </div>
+                </div>
+
+                <!-- Slogan — Lovable 风格：第二行渐变 -->
+                <h2 class="font-display text-3xl md:text-4xl lg:text-5xl font-bold leading-tight mb-6">
+                    释放审计工作的<span class="text-gradient-brand">专业价值</span>
+                </h2>
+
+                <!-- Subheadline -->
+                <p class="text-lg md:text-xl text-gray-400 max-w-3xl mb-8 leading-relaxed">
+                    AI驱动的全流程智能审计作业平台，从数据清洗到预审检查，从底稿编制到审计程序，<br class="hidden md:block">
+                    从审计沟通到增值业务，审小智让审计工作更专业更高效更有价值。
+                </p>
+
+                <!-- Feature Badges -->
+                <div class="hero-feature-tags mb-8">
+                    <div class="hero-tag"><span class="tag-icon">🔍</span> 智能预审资料</div>
+                    <div class="hero-tag"><span class="tag-icon">📄</span> 底稿自动编制</div>
+                    <div class="hero-tag"><span class="tag-icon">⚠️</span> 审计风险识别</div>
+                    <div class="hero-tag"><span class="tag-icon">✅</span> 报告智能复核</div>
+                    <div class="hero-tag"><span class="tag-icon">📊</span> 编制研发台账</div>
+                </div>
+
+                <!-- Stats -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-10 fade-in-up">
+                    <div
+                        class="text-center p-5 rounded-2xl bg-bg-card shadow-card border border-white/5 hover:shadow-brand hover:border-accent-blue/20 transition-all duration-300">
+                        <div class="text-3xl md:text-4xl font-display font-bold text-gradient-brand mb-1"
+                            data-count-target="3" data-count-suffix="分钟">0</div>
+                        <div class="text-sm text-gray-400">生成完整底稿</div>
+                    </div>
+                    <div
+                        class="text-center p-5 rounded-2xl bg-bg-card shadow-card border border-white/5 hover:shadow-brand hover:border-accent-blue/20 transition-all duration-300">
+                        <div class="text-3xl md:text-4xl font-display font-bold text-gradient-brand mb-1"
+                            data-count-target="10" data-count-suffix="秒">0</div>
+                        <div class="text-sm text-gray-400">完成报告复核</div>
+                    </div>
+                    <div
+                        class="text-center p-5 rounded-2xl bg-bg-card shadow-card border border-white/5 hover:shadow-brand hover:border-accent-blue/20 transition-all duration-300">
+                        <div class="text-3xl md:text-4xl font-display font-bold text-gradient-brand mb-1"
+                            data-count-target="3" data-count-suffix="秒">0</div>
+                        <div class="text-sm text-gray-400">完成数据清洗</div>
+                    </div>
+                    <div
+                        class="text-center p-5 rounded-2xl bg-bg-card shadow-card border border-white/5 hover:shadow-brand hover:border-accent-blue/20 transition-all duration-300">
+                        <div class="text-3xl md:text-4xl font-display font-bold text-gradient-brand mb-1"
+                            data-count-target="30" data-count-suffix="+">0</div>
+                        <div class="text-sm text-gray-400">兼容数据格式</div>
+                    </div>
+                </div>
+
+                <!-- CTA -->
+                <div class="flex flex-wrap gap-4">
+                    <a href="/chat/"
+                        class="inline-flex items-center gap-2 px-8 py-3.5 bg-gradient-brand text-white font-semibold rounded-xl shadow-brand hover:shadow-elevated transition-all duration-300 hover:scale-[1.02]">
+                        <span>🎁 领取礼包</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                        </svg>
+                    </a>
+                    <a href="#pricing"
+                        class="inline-flex items-center gap-2 px-8 py-3.5 border-2 border-accent-blue bg-transparent text-white font-semibold rounded-xl hover:bg-accent-blue/10 transition-all duration-300">
+                        <span>查看套餐</span>
+                    </a>
+                </div>
+
+                <p class="mt-5 text-sm text-gray-500">
+                    <span style="color: var(--color-warning)">★</span> 新注册赠送专业版权益7天体验
+                </p>
+            </div>
+        </section>
+
+        <!-- ========== FOUR PILLARS — 四大核心功能 ========== -->
+        <section id="products" class="py-20 px-6 fade-in-up">
+            <div class="max-w-6xl mx-auto">
+                <h2 class="font-display text-3xl md:text-4xl font-bold mb-4 text-center text-white">
+                    四大核心功能板块，<span class="text-gradient-brand">赋能审计全流程</span>
+                </h2>
+                <p class="text-gray-500 text-center mb-4 max-w-xl mx-auto">
+                    效率 · 沟通 · 风险 · 增值，让审计师专注专业判断
+                </p>
+                <div class="text-center mb-12">
+                    <a href="/pricing/#feature-comparison-table"
+                        class="inline-flex items-center gap-2 text-accent-blue hover:text-white transition-colors font-medium text-sm">
+                        了解所有功能明细 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                        </svg>
+                    </a>
+                </div>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <!-- 效率功能 -->
+                    <div
+                        class="group relative p-8 rounded-2xl bg-bg-card border border-white/5 shadow-card hover:shadow-brand hover:border-amber-500/20 transition-all duration-300 overflow-hidden">
+                        <div
+                            class="absolute -top-16 -right-16 w-48 h-48 bg-amber-500/5 rounded-full blur-3xl group-hover:bg-amber-500/10 transition-all duration-500">
+                        </div>
+                        <!-- 右下角装饰：仪表盘+速度 -->
+                        <svg class="absolute -bottom-6 -right-4 w-44 h-44 opacity-[0.08] group-hover:opacity-[0.18] transition-opacity duration-700 pointer-events-none"
+                            viewBox="0 0 120 120" fill="none">
+                            <circle cx="60" cy="68" r="44" stroke="currentColor" stroke-width="1.5"
+                                class="text-amber-400" />
+                            <circle cx="60" cy="68" r="36" stroke="currentColor" stroke-width="0.75"
+                                stroke-dasharray="4 6" class="text-amber-400" />
+                            <!-- 刻度线 -->
+                            <line x1="60" y1="28" x2="60" y2="34" stroke="currentColor" stroke-width="1.5"
+                                class="text-amber-400" />
+                            <line x1="28" y1="68" x2="34" y2="68" stroke="currentColor" stroke-width="1.5"
+                                class="text-amber-400" />
+                            <line x1="92" y1="68" x2="86" y2="68" stroke="currentColor" stroke-width="1.5"
+                                class="text-amber-400" />
+                            <line x1="37" y1="45" x2="41" y2="49" stroke="currentColor" stroke-width="1.5"
+                                class="text-amber-400" />
+                            <line x1="83" y1="45" x2="79" y2="49" stroke="currentColor" stroke-width="1.5"
+                                class="text-amber-400" />
+                            <!-- 指针 (指向右上=高效) -->
+                            <line x1="60" y1="68" x2="84" y2="44" stroke="currentColor" stroke-width="2.5"
+                                stroke-linecap="round" class="text-amber-400" />
+                            <circle cx="60" cy="68" r="4" fill="currentColor" class="text-amber-400" />
+                            <!-- 闪电标记 -->
+                            <path d="M56 14l6-8 -2 5h5l-6 8 2-5h-5z" fill="currentColor" class="text-amber-400" />
+                        </svg>
+                        <div
+                            class="relative w-14 h-14 rounded-xl bg-amber-500/10 flex items-center justify-center mb-5 group-hover:scale-110 transition-all duration-300">
+                            <svg class="w-7 h-7 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                                stroke-width="1.5">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" />
+                            </svg>
+                        </div>
+                        <h3 class="relative font-display text-xl font-semibold text-white mb-4">效率功能</h3>
+                        <p class="relative text-xs text-amber-400/50 mb-3 tracking-wide">EFFICIENCY · 快速处理 · 向量化运算</p>
+                        <ul class="relative space-y-3 text-sm text-gray-400">
+                            <li class="flex items-center gap-2.5"><span class="text-amber-400">✓</span> 数据清洗工具</li>
+                            <li class="flex items-center gap-2.5"><span class="text-amber-400">✓</span> 自动生成现金流量表</li>
+                            <li class="flex items-center gap-2.5"><span class="text-amber-400">✓</span> 审计报告底稿自动编制</li>
+                            <li class="flex items-center gap-2.5"><span class="text-amber-400">✓</span>
+                                实质性程序自动化（流水/函证/抽查）</li>
+                        </ul>
+                    </div>
+                    <!-- 沟通功能 -->
+                    <div
+                        class="group relative p-8 rounded-2xl bg-bg-card border border-white/5 shadow-card hover:shadow-brand hover:border-sky-500/20 transition-all duration-300 overflow-hidden">
+                        <div
+                            class="absolute -top-16 -right-16 w-48 h-48 bg-sky-500/5 rounded-full blur-3xl group-hover:bg-sky-500/10 transition-all duration-500">
+                        </div>
+                        <!-- 右下角装饰：对话网络 -->
+                        <svg class="absolute -bottom-4 -right-2 w-44 h-44 opacity-[0.08] group-hover:opacity-[0.18] transition-opacity duration-700 pointer-events-none"
+                            viewBox="0 0 120 120" fill="none">
+                            <!-- 节点 -->
+                            <circle cx="70" cy="30" r="16" stroke="currentColor" stroke-width="1.5"
+                                class="text-sky-400" />
+                            <circle cx="36" cy="70" r="12" stroke="currentColor" stroke-width="1.5"
+                                class="text-sky-400" />
+                            <circle cx="90" cy="80" r="14" stroke="currentColor" stroke-width="1.5"
+                                class="text-sky-400" />
+                            <!-- 连线 -->
+                            <line x1="58" y1="42" x2="44" y2="60" stroke="currentColor" stroke-width="1"
+                                stroke-dasharray="3 3" class="text-sky-400" />
+                            <line x1="82" y1="42" x2="86" y2="66" stroke="currentColor" stroke-width="1"
+                                stroke-dasharray="3 3" class="text-sky-400" />
+                            <line x1="48" y1="72" x2="76" y2="78" stroke="currentColor" stroke-width="1"
+                                stroke-dasharray="3 3" class="text-sky-400" />
+                            <!-- 气泡内容 -->
+                            <line x1="62" y1="27" x2="78" y2="27" stroke="currentColor" stroke-width="1.5"
+                                stroke-linecap="round" class="text-sky-400" />
+                            <line x1="64" y1="33" x2="76" y2="33" stroke="currentColor" stroke-width="1.5"
+                                stroke-linecap="round" class="text-sky-400" />
+                            <circle cx="36" cy="68" r="2" fill="currentColor" class="text-sky-400" />
+                            <circle cx="36" cy="73" r="2" fill="currentColor" class="text-sky-400" />
+                            <line x1="83" y1="78" x2="97" y2="78" stroke="currentColor" stroke-width="1.5"
+                                stroke-linecap="round" class="text-sky-400" />
+                            <line x1="85" y1="83" x2="95" y2="83" stroke="currentColor" stroke-width="1.5"
+                                stroke-linecap="round" class="text-sky-400" />
+                            <!-- 发射圈 -->
+                            <circle cx="70" cy="30" r="22" stroke="currentColor" stroke-width="0.5"
+                                stroke-dasharray="2 4" class="text-sky-400" />
+                        </svg>
+                        <div
+                            class="relative w-14 h-14 rounded-xl bg-sky-500/10 flex items-center justify-center mb-5 group-hover:scale-110 transition-all duration-300">
+                            <svg class="w-7 h-7 text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                                stroke-width="1.5">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M20.25 8.511c.884.284 1.5 1.128 1.5 2.097v4.286c0 1.136-.847 2.1-1.98 2.193-.34.027-.68.052-1.02.072v3.091l-3-3c-1.354 0-2.694-.055-4.02-.163a2.115 2.115 0 01-.825-.242m9.345-8.334a2.126 2.126 0 00-.476-.095 48.64 48.64 0 00-8.048 0c-1.131.094-1.976 1.057-1.976 2.192v4.286c0 .837.46 1.58 1.155 1.951m9.345-8.334V6.637c0-1.621-1.152-3.026-2.76-3.235A48.455 48.455 0 0011.25 3c-2.115 0-4.198.137-6.24.402-1.608.209-2.76 1.614-2.76 3.235v6.226c0 1.621 1.152 3.026 2.76 3.235.577.075 1.157.14 1.74.194V21l4.155-4.155" />
+                            </svg>
+                        </div>
+                        <h3 class="relative font-display text-xl font-semibold text-white mb-4">沟通功能</h3>
+                        <p class="relative text-xs text-sky-400/50 mb-3 tracking-wide">COMMUNICATION · 专业输出 · 客户协同</p>
+                        <ul class="relative space-y-3 text-sm text-gray-400">
+                            <li class="flex items-center gap-2.5"><span class="text-sky-400">✓</span> 智能预审检查报告</li>
+                            <li class="flex items-center gap-2.5"><span class="text-sky-400">✓</span> 审计调整沟通文件</li>
+                            <li class="flex items-center gap-2.5"><span class="text-sky-400">✓</span> 审计过程沟通辅助</li>
+                            <li class="flex items-center gap-2.5"><span class="text-sky-400">✓</span> 审计建议书</li>
+                        </ul>
+                    </div>
+                    <!-- 风险功能 -->
+                    <div
+                        class="group relative p-8 rounded-2xl bg-bg-card border border-white/5 shadow-card hover:shadow-brand hover:border-violet-500/20 transition-all duration-300 overflow-hidden">
+                        <div
+                            class="absolute -top-16 -right-16 w-48 h-48 bg-violet-500/5 rounded-full blur-3xl group-hover:bg-violet-500/10 transition-all duration-500">
+                        </div>
+                        <!-- 右下角装饰：安全锁+指纹 -->
+                        <svg class="absolute -bottom-6 -right-4 w-44 h-44 opacity-[0.08] group-hover:opacity-[0.18] transition-opacity duration-700 pointer-events-none"
+                            viewBox="0 0 120 120" fill="none">
+                            <!-- 指纹圈 -->
+                            <path d="M60 34 C42 34 30 48 30 66" stroke="currentColor" stroke-width="1"
+                                stroke-linecap="round" class="text-violet-400" />
+                            <path d="M60 28 C38 28 24 46 24 66" stroke="currentColor" stroke-width="0.75"
+                                stroke-linecap="round" stroke-dasharray="3 5" class="text-violet-400" />
+                            <path d="M60 40 C46 40 36 52 36 66" stroke="currentColor" stroke-width="1"
+                                stroke-linecap="round" class="text-violet-400" />
+                            <path d="M60 46 C50 46 42 56 42 66" stroke="currentColor" stroke-width="1"
+                                stroke-linecap="round" class="text-violet-400" />
+                            <path d="M60 34 C78 34 90 48 90 66" stroke="currentColor" stroke-width="1"
+                                stroke-linecap="round" class="text-violet-400" />
+                            <path d="M60 28 C82 28 96 46 96 66" stroke="currentColor" stroke-width="0.75"
+                                stroke-linecap="round" stroke-dasharray="3 5" class="text-violet-400" />
+                            <path d="M60 40 C74 40 84 52 84 66" stroke="currentColor" stroke-width="1"
+                                stroke-linecap="round" class="text-violet-400" />
+                            <path d="M60 46 C70 46 78 56 78 66" stroke="currentColor" stroke-width="1"
+                                stroke-linecap="round" class="text-violet-400" />
+                            <!-- 中心锁 -->
+                            <rect x="50" y="64" width="20" height="16" rx="3" stroke="currentColor" stroke-width="1.5"
+                                class="text-violet-400" />
+                            <path d="M54 64 V58 C54 52 66 52 66 58 V64" stroke="currentColor" stroke-width="1.5"
+                                stroke-linecap="round" class="text-violet-400" />
+                            <circle cx="60" cy="72" r="2.5" fill="currentColor" class="text-violet-400" />
+                            <!-- 勾 -->
+                            <path d="M94 30 L100 36 L110 22" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" class="text-violet-400" />
+                        </svg>
+                        <div
+                            class="relative w-14 h-14 rounded-xl bg-violet-500/10 flex items-center justify-center mb-5 group-hover:scale-110 transition-all duration-300">
+                            <svg class="w-7 h-7 text-violet-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                                stroke-width="1.5">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+                            </svg>
+                        </div>
+                        <h3 class="relative font-display text-xl font-semibold text-white mb-4">风险功能</h3>
+                        <p class="relative text-xs text-violet-400/50 mb-3 tracking-wide">RISK CONTROL · 自动复核 · 质量保障</p>
+                        <ul class="relative space-y-3 text-sm text-gray-400">
+                            <li class="flex items-center gap-2.5"><span class="text-violet-400">✓</span> 报告自动复核</li>
+                            <li class="flex items-center gap-2.5"><span class="text-violet-400">✓</span> 工商信息自动复核</li>
+                            <li class="flex items-center gap-2.5"><span class="text-violet-400">✓</span> 底稿归档资料生成</li>
+                        </ul>
+                    </div>
+                    <!-- 增值功能 -->
+                    <div
+                        class="group relative p-8 rounded-2xl bg-bg-card border border-white/5 shadow-card hover:shadow-brand hover:border-emerald-500/20 transition-all duration-300 overflow-hidden">
+                        <div
+                            class="absolute -top-16 -right-16 w-48 h-48 bg-emerald-500/5 rounded-full blur-3xl group-hover:bg-emerald-500/10 transition-all duration-500">
+                        </div>
+                        <!-- 右下角装饰：火箭+星轨 -->
+                        <svg class="absolute -bottom-4 -right-2 w-44 h-44 opacity-[0.08] group-hover:opacity-[0.18] transition-opacity duration-700 pointer-events-none"
+                            viewBox="0 0 120 120" fill="none">
+                            <!-- 火箭 -->
+                            <path d="M72 58 L60 28 L48 58 C48 58 54 54 60 54 C66 54 72 58 72 58Z" stroke="currentColor"
+                                stroke-width="1.5" stroke-linejoin="round" class="text-emerald-400" />
+                            <rect x="54" y="58" width="12" height="10" rx="1" stroke="currentColor" stroke-width="1.5"
+                                class="text-emerald-400" />
+                            <circle cx="60" cy="46" r="4" stroke="currentColor" stroke-width="1"
+                                class="text-emerald-400" />
+                            <!-- 尾焰 -->
+                            <path d="M56 68 L60 80 L64 68" stroke="currentColor" stroke-width="1" stroke-linecap="round"
+                                class="text-emerald-400" />
+                            <path d="M58 68 L60 76 L62 68" stroke="currentColor" stroke-width="0.75"
+                                class="text-emerald-400" />
+                            <!-- 侧翼 -->
+                            <path d="M48 58 L40 64 L48 62" stroke="currentColor" stroke-width="1"
+                                stroke-linejoin="round" class="text-emerald-400" />
+                            <path d="M72 58 L80 64 L72 62" stroke="currentColor" stroke-width="1"
+                                stroke-linejoin="round" class="text-emerald-400" />
+                            <!-- 星轨 -->
+                            <circle cx="30" cy="40" r="1.5" fill="currentColor" class="text-emerald-400" />
+                            <circle cx="92" cy="36" r="1" fill="currentColor" class="text-emerald-400" />
+                            <circle cx="40" cy="86" r="1" fill="currentColor" class="text-emerald-400" />
+                            <circle cx="88" cy="82" r="1.5" fill="currentColor" class="text-emerald-400" />
+                            <circle cx="22" cy="58" r="0.75" fill="currentColor" class="text-emerald-400" />
+                            <circle cx="100" cy="56" r="0.75" fill="currentColor" class="text-emerald-400" />
+                            <!-- 轨道弧线 -->
+                            <path d="M26 90 Q60 70 94 90" stroke="currentColor" stroke-width="0.75"
+                                stroke-dasharray="3 4" class="text-emerald-400" />
+                            <path d="M20 100 Q60 78 100 100" stroke="currentColor" stroke-width="0.5"
+                                stroke-dasharray="2 5" class="text-emerald-400" />
+                        </svg>
+                        <div
+                            class="relative w-14 h-14 rounded-xl bg-emerald-500/10 flex items-center justify-center mb-5 group-hover:scale-110 transition-all duration-300">
+                            <svg class="w-7 h-7 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                                stroke-width="1.5">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M2.25 18L9 11.25l4.306 4.307a11.95 11.95 0 015.814-5.519l2.74-1.22m0 0l-5.94-2.28m5.94 2.28l-2.28 5.941" />
+                            </svg>
+                        </div>
+                        <h3 class="relative font-display text-xl font-semibold text-white mb-4">增值功能</h3>
+                        <p class="relative text-xs text-emerald-400/50 mb-3 tracking-wide">VALUE-ADD · 研发归集 · 风险分析</p>
+                        <ul class="relative space-y-3 text-sm text-gray-400">
+                            <li class="flex items-center gap-2.5"><span class="text-emerald-400">✓</span> 研发台账/辅助账</li>
+                            <li class="flex items-center gap-2.5"><span class="text-emerald-400">✓</span> 研发加计扣除备查资料
+                            </li>
+                            <li class="flex items-center gap-2.5"><span class="text-emerald-400">✓</span> 财税尽调报告</li>
+                            <li class="flex items-center gap-2.5"><span class="text-emerald-400">✓</span> 全税种风险分析</li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ========== TRUST BAR ========== -->
+        <div class="trust-bar fade-in-up">
+            <div class="trust-item"><span class="trust-icon">👔</span> 注册会计师团队背景</div>
+            <div class="trust-item"><span class="trust-icon">🔒</span> 境内存储 · 全程加密</div>
+            <div class="trust-item"><span class="trust-icon">🗑️</span> 任务结束即删除原始数据</div>
+        </div>
+
+
+        <!-- ========== PRICING — 版本套餐 ========== -->
+        <section id="pricing"
+            class="py-24 px-6 bg-gradient-to-b from-transparent via-bg-card/30 to-transparent fade-in-up">
+            <div class="max-w-7xl mx-auto">
+                <h2 class="font-display text-3xl md:text-4xl font-bold mb-4 text-center text-white">
+                    灵活套餐，<span class="text-gradient-brand">按需选择</span>
+                </h2>
+                <p class="text-gray-500 text-center mb-4 max-w-xl mx-auto">效率版本到增值版本，匹配不同需求层次</p>
+                <p class="text-sm text-gray-500 text-center mb-4">月度点数不够？可购买权益包补充 · 正式功能统一 1 点/次 <span
+                        class="promo-price" style="font-size:0.8rem;padding:1px 6px;">🔥 限时活动价 1点/次</span></p>
+                <div class="text-center mb-12">
+                    <a href="/pricing/#feature-comparison-table"
+                        class="inline-flex items-center gap-2 text-accent-blue hover:text-white transition-colors font-medium text-sm">
+                        了解所有功能明细 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+                        </svg>
+                    </a>
+                </div>
+
+                <!-- 定价卡片 — 数据驱动，由 homepage-pricing-sync.js 从 BillingV8 / /api/v1/plans 渲染 -->
+                <div id="home-pricing-grid" class="grid md:grid-cols-2 lg:grid-cols-5 gap-4 max-w-7xl mx-auto">
+                    <div class="col-span-full text-center text-gray-500 py-12 text-sm">加载套餐中…</div>
+                </div>
+
+                <!-- 权益包 — V8 Boost Packages -->
+                <div class="max-w-4xl mx-auto mt-16">
+                    <h3 class="font-display text-2xl font-bold text-white text-center mb-2">⚡ 权益包（按需加量）</h3>
+                    <p class="text-center text-sm text-gray-400 mb-8">月度点数用完？即买即用，30天内有效</p>
+                    <div id="boost-cards-home" class="grid grid-cols-1 md:grid-cols-3 gap-4" data-loading="true">
+                        <!-- 动态渲染自 /api/v1/wallet/packages/public -->
+                        <div class="p-5 rounded-xl border border-white/5 text-center bg-bg-card text-gray-500 text-sm">
+                            加载中...</div>
+                    </div>
+                    <div class="flex flex-wrap justify-center gap-6 mt-6 text-xs text-gray-500">
+                        <span>⏰ 购买后30天内有效</span>
+                        <span>🔓 仅付费版本可购买</span>
+                        <span>📊 免费功能不扣点，正式功能 <span class="promo-price" style="font-size:0.7rem;padding:1px 5px;">🔥 活动价
+                                1点/次</span></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== ROI — 投入产出 ========== -->
+        <section class="py-16 px-6 fade-in-up">
+            <div class="max-w-5xl mx-auto">
+                <div class="roi-box relative overflow-hidden">
+                    <!-- 背景装饰光晕 -->
+                    <div class="absolute -top-20 -right-20 w-64 h-64 bg-accent-blue/5 rounded-full blur-3xl"></div>
+                    <div class="absolute -bottom-16 -left-16 w-48 h-48 bg-emerald-500/5 rounded-full blur-3xl"></div>
+                    <div style="flex:1" class="relative">
+                        <h3 class="font-display text-2xl font-bold text-white mb-6">投入产出看得见</h3>
+                        <div class="roi-stats">
+                            <div class="roi-item">
+                                <div class="roi-number">2,980元</div>
+                                <div class="roi-label">专业版年费</div>
+                                <div class="text-xs mt-1" style="color: var(--color-warning)">首年仅1,980</div>
+                            </div>
+                            <div class="roi-item">
+                                <div class="roi-number">20,000~40,000</div>
+                                <div class="roi-label">传统人力成本/年</div>
+                            </div>
+                            <div class="roi-item">
+                                <div class="roi-number">18,000+元</div>
+                                <div class="roi-label">每年节省</div>
+                            </div>
+                            <div class="roi-item">
+                                <div class="roi-number">100+倍</div>
+                                <div class="roi-label">投资回报率</div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- 右侧：SVG 迷你柱状图 -->
+                    <div class="relative hidden md:flex flex-col items-center gap-2 opacity-80">
+                        <svg width="120" height="100" viewBox="0 0 120 100" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <!-- 网格线 -->
+                            <line x1="10" y1="85" x2="110" y2="85" stroke="rgba(255,255,255,0.06)" stroke-width="1" />
+                            <line x1="10" y1="60" x2="110" y2="60" stroke="rgba(255,255,255,0.04)" stroke-width="1" />
+                            <line x1="10" y1="35" x2="110" y2="35" stroke="rgba(255,255,255,0.04)" stroke-width="1" />
+                            <!-- 传统人力成本 (高柱) -->
+                            <rect x="18" y="15" width="22" height="70" rx="4" fill="url(#roiGrad1)" opacity="0.4" />
+                            <!-- 审小智年费 (矮柱) -->
+                            <rect x="50" y="62" width="22" height="23" rx="4" fill="url(#roiGrad2)" />
+                            <!-- 节省金额 (中柱+箭头) -->
+                            <rect x="82" y="28" width="22" height="57" rx="4" fill="url(#roiGrad3)" opacity="0.7" />
+                            <!-- 趋势箭头 -->
+                            <path d="M93 22 L93 12 L88 17 M93 12 L98 17" stroke="#34d399" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                            <!-- 渐变定义 -->
+                            <defs>
+                                <linearGradient id="roiGrad1" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#ef4444" />
+                                    <stop offset="100%" stop-color="#991b1b" />
+                                </linearGradient>
+                                <linearGradient id="roiGrad2" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#3b82f6" />
+                                    <stop offset="100%" stop-color="#1d4ed8" />
+                                </linearGradient>
+                                <linearGradient id="roiGrad3" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#34d399" />
+                                    <stop offset="100%" stop-color="#059669" />
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                        <div class="flex gap-4 text-[10px] text-gray-500">
+                            <span class="flex items-center gap-1"><span
+                                    class="w-2 h-2 rounded-sm bg-red-500/40 inline-block"></span>传统</span>
+                            <span class="flex items-center gap-1"><span
+                                    class="w-2 h-2 rounded-sm bg-blue-500 inline-block"></span>审小智</span>
+                            <span class="flex items-center gap-1"><span
+                                    class="w-2 h-2 rounded-sm bg-emerald-400/70 inline-block"></span>节省</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== SECURITY — 数据安全 ========== -->
+        <section id="security" class="py-20 px-6 fade-in-up">
+            <div class="max-w-5xl mx-auto">
+                <h2 class="font-display text-3xl md:text-4xl font-bold mb-12 text-center text-white">
+                    数据安全，审计<span class="text-gradient-sky">生命线</span>
+                </h2>
+                <div class="security-banner">
+                    <div style="max-width: 70%;">
+                        <h3>严格遵循《会计师事务所数据安全管理暂行办法》</h3>
+                        <p>所有数据存储于中国大陆服务器，传输TLS 1.3加密，存储AES-256加密。最小权限原则，操作日志可追溯。客户数据绝不用于模型训练。</p>
+                    </div>
+                    <div class="security-shield">🛡️</div>
+                </div>
+                <div class="grid md:grid-cols-4 gap-4 mt-8">
+                    <div class="p-5 rounded-xl bg-bg-card border border-white/5 text-center">
+                        <div class="text-2xl mb-2">🏢</div>
+                        <h4 class="font-semibold text-white text-sm mb-1">境内存储</h4>
+                        <p class="text-xs text-gray-500">中国大陆服务器，符合监管</p>
+                    </div>
+                    <div class="p-5 rounded-xl bg-bg-card border border-white/5 text-center">
+                        <div class="text-2xl mb-2">🔐</div>
+                        <h4 class="font-semibold text-white text-sm mb-1">全程加密</h4>
+                        <p class="text-xs text-gray-500">TLS 1.3 + AES-256</p>
+                    </div>
+                    <div class="p-5 rounded-xl bg-bg-card border border-white/5 text-center">
+                        <div class="text-2xl mb-2">🔑</div>
+                        <h4 class="font-semibold text-white text-sm mb-1">权限控制</h4>
+                        <p class="text-xs text-gray-500">最小权限，操作审计</p>
+                    </div>
+                    <div class="p-5 rounded-xl bg-bg-card border border-white/5 text-center">
+                        <div class="text-2xl mb-2">🗑️</div>
+                        <h4 class="font-semibold text-white text-sm mb-1">即时清除</h4>
+                        <p class="text-xs text-gray-500">任务结束即删除原始数据</p>
+                    </div>
+                </div>
+                <div class="flex flex-wrap justify-center gap-4 mt-6">
+                    <span class="px-4 py-1.5 rounded-full text-xs font-semibold"
+                        style="background: rgba(212,175,55,0.2); color: #D4AF37;">已启动等保三级认证</span>
+                    <span class="px-4 py-1.5 rounded-full text-xs font-semibold border"
+                        style="border-color: rgba(212,175,55,0.4); color: #D4AF37;">签订《数据处理协议》与《隐私协议》</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== PHILOSOPHY — 理念 ========== -->
+        <!-- ========== ABOUT — 关于联信智擎 ========== -->
+        <section id="about" class="py-20 px-6 fade-in-up">
+            <div class="max-w-5xl mx-auto">
+                <!-- 关于联信智擎 -->
+                <h2 class="font-display text-3xl md:text-4xl font-bold mb-4 text-center text-white">
+                    关于<span class="text-gradient-brand">联信智擎</span>
+                </h2>
+                <p class="text-gray-500 text-center mb-12">专注AI+审计，让专业更有价值</p>
+
+                <!-- 公司介绍 — 左右布局 -->
+                <div class="max-w-5xl mx-auto mb-20">
+                    <div class="grid md:grid-cols-2 gap-8 items-start">
+                        <!-- 左侧：公司简介 -->
+                        <div class="bg-bg-card/50 rounded-2xl p-8 border border-white/5 backdrop-blur-sm">
+                            <div class="flex items-center gap-3 mb-5">
+                                <div
+                                    class="w-10 h-10 rounded-lg bg-accent-blue/20 flex items-center justify-center text-xl">
+                                    🏢</div>
+                                <h3 class="font-display text-lg font-semibold text-white">公司简介</h3>
+                            </div>
+                            <p class="text-gray-300 leading-relaxed mb-4">
+                                联信智擎（深圳）科技有限公司成立于2026年，是一家专注于"AI+审计"领域的科技创新公司。核心品牌<span
+                                    class="text-accent-blue font-medium">"审小智
+                                    OpenCPAi"</span>致力于为会计师事务所、税务师事务所等审计相关专业机构提供AI智能审计解决方案。
+                            </p>
+                            <p class="text-gray-400 text-sm leading-relaxed">
+                                公司团队由深耕审计行业多年的专家和资深AI技术人员组成，深刻理解审计师的工作痛点与行业合规要求。
+                            </p>
+                        </div>
+                        <!-- 右侧：核心数据 -->
+                        <div class="grid grid-cols-2 gap-4">
+                            <div
+                                class="bg-bg-card/50 rounded-2xl p-6 border border-white/5 text-center hover:border-accent-blue/20 transition-all">
+                                <div class="text-3xl mb-2">🎓</div>
+                                <p class="font-display text-2xl font-bold text-white mb-1">CPA</p>
+                                <p class="text-xs text-gray-500">注册会计师团队背景</p>
+                            </div>
+                            <div
+                                class="bg-bg-card/50 rounded-2xl p-6 border border-white/5 text-center hover:border-accent-blue/20 transition-all">
+                                <div class="text-3xl mb-2">🤖</div>
+                                <p class="font-display text-2xl font-bold text-white mb-1">AI+审计</p>
+                                <p class="text-xs text-gray-500">行业垂直深耕</p>
+                            </div>
+                            <div
+                                class="bg-bg-card/50 rounded-2xl p-6 border border-white/5 text-center hover:border-accent-blue/20 transition-all">
+                                <div class="text-3xl mb-2">🔒</div>
+                                <p class="font-display text-2xl font-bold text-white mb-1">境内存储</p>
+                                <p class="text-xs text-gray-500">数据安全合规</p>
+                            </div>
+                            <div
+                                class="bg-bg-card/50 rounded-2xl p-6 border border-white/5 text-center hover:border-accent-blue/20 transition-all">
+                                <div class="text-3xl mb-2">⚡</div>
+                                <p class="font-display text-2xl font-bold text-white mb-1">效率×10</p>
+                                <p class="text-xs text-gray-500">底稿生成提速十倍</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 理念卡片 -->
+                <h3 class="font-display text-2xl md:text-3xl font-bold mb-4 text-center text-white">
+                    我们的<span class="text-gradient-brand">理念</span>
+                </h3>
+                <p class="text-gray-500 text-center mb-12 max-w-2xl mx-auto">
+                    让 AI 处理一切数据，审计师只做专业判断
+                </p>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div
+                        class="p-8 rounded-2xl border border-white/5 bg-bg-card hover:border-accent-blue/20 transition-all duration-300 text-center">
+                        <div class="text-3xl mb-4">🌟</div>
+                        <h3 class="font-display text-xl font-semibold text-white mb-3">愿景</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed">审计，由 AI 驱动。</p>
+                    </div>
+                    <div
+                        class="p-8 rounded-2xl border border-white/5 bg-bg-card hover:border-accent-blue/20 transition-all duration-300 text-center">
+                        <div class="text-3xl mb-4">🎯</div>
+                        <h3 class="font-display text-xl font-semibold text-white mb-3">使命</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed">加速审计行业进入 AI 自动化时代。</p>
+                    </div>
+                    <div
+                        class="p-8 rounded-2xl border border-white/5 bg-bg-card hover:border-accent-blue/20 transition-all duration-300 text-center">
+                        <div class="text-3xl mb-4">💎</div>
+                        <h3 class="font-display text-xl font-semibold text-white mb-3">核心价值观</h3>
+                        <p class="text-gray-300 text-sm leading-relaxed">数据安全是底线 · 做难而正确的事</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== CASES — 客户案例 ========== -->
+        <section id="cases"
+            class="py-20 px-6 bg-gradient-to-b from-transparent via-bg-card/30 to-transparent fade-in-up">
+            <div class="max-w-5xl mx-auto">
+                <h2 class="font-display text-3xl md:text-4xl font-bold mb-4 text-center text-white">
+                    客户<span class="text-gradient-brand">案例</span>
+                </h2>
+                <p class="text-gray-500 text-center mb-12">真实用户见证，效率与价值双重飞跃</p>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="relative p-7 rounded-2xl bg-bg-card border-l-4 shadow-card"
+                        style="border-left-color: #D4AF37;">
+                        <div class="text-3xl mb-3" style="color: #D4AF37;">❝</div>
+                        <p class="text-gray-300 text-sm leading-relaxed mb-5">
+                            "审小智让我们的审计底稿编制时间从2小时缩短到3分钟，预审检查功能大大减少了与客户的沟通成本，团队效率提升明显。"</p>
+                        <p class="text-sm font-semibold text-white">—— 深圳XX会计师事务所 合伙人</p>
+                    </div>
+                    <div class="relative p-7 rounded-2xl bg-bg-card border-l-4 shadow-card"
+                        style="border-left-color: #D4AF37;">
+                        <div class="text-3xl mb-3" style="color: #D4AF37;">❝</div>
+                        <p class="text-gray-300 text-sm leading-relaxed mb-5">
+                            "研发费用台账和加计扣除备查资料自动生成，帮我们节省了大量时间，也拓展了咨询业务。客户非常认可我们的专业度。"</p>
+                        <p class="text-sm font-semibold text-white">—— 广州XX税务师事务所 高级经理</p>
+                    </div>
+                    <div class="relative p-7 rounded-2xl bg-bg-card border-l-4 shadow-card"
+                        style="border-left-color: #D4AF37;">
+                        <div class="text-3xl mb-3" style="color: #D4AF37;">❝</div>
+                        <p class="text-gray-300 text-sm leading-relaxed mb-5">
+                            "合并报告和多年联合编制功能非常强大，以前需要几天的工作现在几小时完成，团队协作让项目管理变得简单。"</p>
+                        <p class="text-sm font-semibold text-white">—— 杭州XX会计师事务所 项目经理</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== SOP1 — 加入AI审计社群 ========== -->
+        <section id="sop1-community-section" class="sop-community-section py-12 px-6">
+            <div class="max-w-3xl mx-auto text-center">
+                <h2 class="font-display text-2xl md:text-3xl font-bold mb-3 text-white">
+                    加入 <span class="text-sop-blue">AI 审计社群</span>
+                </h2>
+                <p class="text-gray-400 mb-6">与数百位审计从业者共同探讨，获取最新产品动态与行业干货</p>
+                <!-- 二维码直接展示（点击可放大） -->
+                <div class="sop-qr-inline-wrap"
+                    onclick="QRModal.open({title:'扫码加入 AI 审计社群',description:'与数百位审计从业者共同探讨，获取最新产品动态与行业干货',imageUrl:'/www-assets/sop/sop1-community.png'})"
+                    role="button" tabindex="0" aria-label="点击放大社群二维码">
+                    <img class="sop-qr-inline-img" src="/www-assets/sop/sop1-community.png" loading="lazy"
+                        alt="AI审计社群二维码">
+                    <p class="sop-qr-inline-hint">👥 扫码加入 AI 审计社群</p>
+                    <p class="sop-qr-inline-sub">获取行业干货与产品动态 · 点击放大</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== HELP — 帮助与支持 ========== -->
+        <section id="help-section" class="py-16 px-6 fade-in-up">
+            <div class="max-w-3xl mx-auto text-center">
+                <h2 class="font-display text-2xl md:text-3xl font-bold mb-4 text-white">
+                    帮助与<span class="text-gradient-brand">支持</span>
+                </h2>
+                <p class="text-gray-500 mb-8">新手入门、常见问题、在线客服，我们随时为您服务</p>
+                <div class="flex flex-wrap gap-6 justify-center">
+                    <a href="/help/"
+                        class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-bg-card border border-white/5 text-gray-300 hover:text-white hover:border-accent-blue/20 transition-all">
+                        📖 新手教程
+                    </a>
+                    <a href="/help/#faq"
+                        class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-bg-card border border-white/5 text-gray-300 hover:text-white hover:border-accent-blue/20 transition-all">
+                        ❓ 常见问题
+                    </a>
+                    <div class="sop-hover-qr-wrap">
+                        <button
+                            onclick="QRModal.open({title:'扫码添加售前顾问',description:'扫码添加售前顾问，获取报价与演示',imageUrl:'/www-assets/sop/sop2-presale.png'})"
+                            class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-bg-card border border-white/5 text-gray-300 hover:text-white hover:border-accent-blue/20 transition-all">
+                            💬 联系客服
+                        </button>
+                        <div class="sop-hover-qr-popover">
+                            <img src="/www-assets/sop/sop2-presale.png" loading="lazy" alt="售前客服二维码"
+                                class="sop-hover-qr-img">
+                            <p class="sop-hover-qr-text">扫码添加售前顾问</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== CTA — 最终号召 ========== -->
+        <section id="cta" class="py-24 px-6">
+            <div class="max-w-3xl mx-auto">
+                <div
+                    class="bg-gradient-to-br from-accent-blue/20 via-accent-purple/20 to-bg-card rounded-3xl p-12 md:p-16 text-center border border-white/10 relative overflow-hidden">
+                    <div
+                        class="absolute top-0 left-1/2 w-64 h-64 bg-accent-purple/30 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2">
+                    </div>
+
+                    <div class="relative z-10">
+                        <h2 class="font-display text-3xl md:text-4xl font-bold mb-6 text-white">
+                            准备好体验<span class="text-gradient-sky font-songti">审小智</span>了吗？
+                        </h2>
+                        <p class="text-gray-400 mb-10 max-w-lg mx-auto">
+                            上传科目余额表，3分钟生成完整审计底稿。零门槛，免安装，即开即用。
+                        </p>
+                        <a href="/chat/" class="inline-flex items-center gap-2 px-10 py-4 bg-gradient-brand
+                                  rounded-xl font-semibold text-lg text-white shadow-brand hover:shadow-elevated 
+                                  transition-all duration-300 hover:scale-[1.02]">
+                            <span>免费试用 · 立即注册</span>
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== FOOTER ========== -->
+        <footer class="py-12 px-6 border-t border-white/5">
+            <div class="max-w-6xl mx-auto">
+                <!-- 上半部分：左侧链接 + 右侧二维码 -->
+                <div class="flex flex-col lg:flex-row gap-8 mb-8">
+                    <!-- 左侧：品牌 + 三列链接（紧凑） -->
+                    <div class="grid grid-cols-2 sm:grid-cols-[2fr_1fr_1fr_1fr] gap-x-4 gap-y-6 lg:w-[45%] shrink-0">
+                        <div class="col-span-2 sm:col-span-1">
+                            <div class="flex items-center gap-3 mb-4">
+                                <img src="/assets/favicon-256.png" alt="审小智" class="w-8 h-8 rounded-lg">
+                                <div class="flex flex-col leading-tight">
+                                    <span class="font-songti font-bold text-white">审小智</span>
+                                    <span class="text-xs text-gray-500">OpenCPAi</span>
+                                </div>
+                            </div>
+                            <p class="text-sm text-gray-500">懂审计，更懂你。<br>释放审计工作的专业价值。</p>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-gray-300 mb-3">产品</h4>
+                            <a href="#products"
+                                class="block text-sm text-gray-500 hover:text-gray-300 transition-colors mb-2">功能</a>
+                            <a href="#pricing"
+                                class="block text-sm text-gray-500 hover:text-gray-300 transition-colors mb-2">套餐</a>
+                            <a href="/download/"
+                                class="block text-sm text-gray-500 hover:text-gray-300 transition-colors mb-2">下载</a>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-gray-300 mb-3">支持</h4>
+                            <a href="/help/"
+                                class="block text-sm text-gray-500 hover:text-gray-300 transition-colors mb-2">帮助中心</a>
+                            <a href="/custom/"
+                                class="block text-sm text-gray-500 hover:text-gray-300 transition-colors mb-2">定制服务</a>
+                            <a href="javascript:void(0)"
+                                onclick="QRModal.open({title:'联系我们',description:'扫码添加售前顾问，获取报价与演示',imageUrl:'/www-assets/sop/sop2-presale.png'})"
+                                class="block text-sm text-gray-500 hover:text-gray-300 transition-colors mb-2 cursor-pointer">联系我们</a>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-gray-300 mb-3">公司</h4>
+                            <a href="#about"
+                                class="block text-sm text-gray-500 hover:text-gray-300 transition-colors mb-2">关于我们</a>
+                            <a href="#about"
+                                class="block text-sm text-gray-500 hover:text-gray-300 transition-colors mb-2">品牌理念</a>
+                            <a href="#security"
+                                class="block text-sm text-gray-500 hover:text-gray-300 transition-colors mb-2">安全合规</a>
+                        </div>
+                    </div>
+                    <!-- 右侧：4个二维码横排大图 -->
+                    <div class="lg:flex-1">
+                        <div class="flex gap-5 flex-wrap">
+                            <div class="text-center cursor-pointer"
+                                onclick="QRModal.open({title:'微信公众号',description:'关注「审小智」公众号，获取审计干货与产品动态',imageUrl:'/assets/social/qr-wechat-mp.png'})">
+                                <h4 class="font-semibold text-gray-300 mb-2 text-sm">公众号</h4>
+                                <img src="/assets/social/qr-wechat-mp.png" alt="微信公众号"
+                                    class="w-24 h-24 rounded-xl mx-auto border border-white/10 bg-white p-1 hover:scale-105 transition-transform">
+                            </div>
+                            <div class="text-center cursor-pointer"
+                                onclick="QRModal.open({title:'视频号',description:'关注「审小智」视频号，观看审计实操演示',imageUrl:'/assets/social/qr-channels.png'})">
+                                <h4 class="font-semibold text-gray-300 mb-2 text-sm">视频号</h4>
+                                <img src="/assets/social/qr-channels.png" alt="视频号"
+                                    class="w-24 h-24 rounded-xl mx-auto border border-white/10 bg-white p-1 hover:scale-105 transition-transform">
+                            </div>
+                            <div class="text-center cursor-pointer"
+                                onclick="QRModal.open({title:'小红书',description:'关注「审小智」小红书，发现审计新方式',imageUrl:'/assets/social/qr-xiaohongshu.png'})">
+                                <h4 class="font-semibold text-gray-300 mb-2 text-sm">小红书</h4>
+                                <img src="/assets/social/qr-xiaohongshu.png" alt="小红书"
+                                    class="w-24 h-24 rounded-xl mx-auto border border-white/10 bg-white p-1 hover:scale-105 transition-transform">
+                            </div>
+                            <div class="text-center cursor-pointer"
+                                onclick="QRModal.open({title:'抖音号',description:'关注「审小智」抖音号，每周审计知识分享',imageUrl:'/assets/social/qr-douyin.png'})">
+                                <h4 class="font-semibold text-gray-300 mb-2 text-sm">抖音号</h4>
+                                <img src="/assets/social/qr-douyin.png" alt="抖音号"
+                                    class="w-24 h-24 rounded-xl mx-auto border border-white/10 bg-white p-1 hover:scale-105 transition-transform">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 底部版权 -->
+                <div class="pt-8 border-t border-white/5 flex flex-col items-center gap-3">
+                    <!-- 第一行：公司名 + 联系开发者 -->
+                    <div class="flex items-center gap-6">
+                        <p class="text-sm text-gray-500 m-0">
+                            © 2026 联信智擎（深圳）科技有限公司
+                        </p>
+                        <div class="sop-hover-qr-wrap">
+                            <button id="contact-btn"
+                                onclick="QRModal.open({title:'联系开发者',description:'扫码添加开发者微信，备注「OpenCPAi」优先通过',imageUrl:'/assets/wechat-qrcode-cropped.png'})"
+                                class="text-gray-500 hover:text-white transition-colors text-sm flex items-center gap-1.5 cursor-pointer">
+                                <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
+                                    <path
+                                        d="M20.5 3.5h-17C2.12 3.5 1 4.62 1 6v12c0 1.38 1.12 2.5 2.5 2.5h17c1.38 0 2.5-1.12 2.5-2.5V6c0-1.38-1.12-2.5-2.5-2.5zM20.5 18h-17V8.5L12 13l8.5-4.5V18zm0-11.5L12 11 3.5 6.5v-1h17v1z" />
+                                </svg>
+                                联系开发者
+                            </button>
+                            <div class="sop-hover-qr-popover">
+                                <img src="/assets/wechat-qrcode-cropped.png" loading="lazy" alt="开发者微信二维码"
+                                    class="sop-hover-qr-img sop-hover-qr-img-lg">
+                                <p class="sop-hover-qr-text">扫码添加开发者微信，备注「OpenCPAi」</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- 第二行：备案信息（水平等间距） -->
+                    <p
+                        class="footer-filing text-xs text-gray-600 m-0 flex flex-wrap justify-center items-center gap-x-4 gap-y-1">
+                        <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer"
+                            class="hover:text-gray-400 transition-colors">粤ICP备2026012208号</a>
+                        <a href="https://beian.mps.gov.cn/#/query/webSearch?code=44030002010599" target="_blank"
+                            rel="noreferrer"
+                            class="hover:text-gray-400 transition-colors inline-flex items-center gap-1">
+                            <img src="/assets/gongan-beian.png" alt=""
+                                style="width:14px;height:14px;">粤公网安备44030002010599号</a>
+                        <span>增值电信业务经营许可证：粤B2-20260796</span>
+                    </p>
+                    <!-- 第三行：法律协议 -->
+                    <p class="text-xs text-gray-600 m-0 flex flex-wrap justify-center gap-x-3 gap-y-1">
+                        <a href="/legal/terms.html" class="hover:text-gray-400 transition-colors">用户服务协议</a>
+                        <a href="/legal/privacy.html" class="hover:text-gray-400 transition-colors">隐私政策</a>
+                        <a href="/legal/data-agreement.html" class="hover:text-gray-400 transition-colors">数据使用协议</a>
+                    </p>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <!-- ========== 右侧悬浮侧边栏 ========== -->
+    <aside class="site-sidebar" id="site-sidebar">
+        <!-- AI社群 -->
+        <div class="sidebar-item" data-tooltip="AI 审计社群">
+            <button class="sidebar-btn"
+                onclick="QRModal.open({title:'扫码加入 AI 审计社群',description:'与数百位审计从业者共同探讨，获取最新产品动态与行业干货',imageUrl:'/www-assets/sop/sop1-community.png'})">
+                <svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path
+                        d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                </svg>
+                <span class="sidebar-label">AI社群</span>
+            </button>
+            <div class="sidebar-popover">
+                <img src="/www-assets/sop/sop1-community.png" loading="lazy" alt="AI审计社群" class="sidebar-popover-img">
+                <p class="sidebar-popover-text">扫码加入 AI 审计社群</p>
+            </div>
+        </div>
+        <!-- 联系客服 -->
+        <div class="sidebar-item" data-tooltip="联系客服">
+            <button class="sidebar-btn"
+                onclick="QRModal.open({title:'扫码添加售前顾问',description:'扫码添加售前顾问，获取报价与演示',imageUrl:'/www-assets/sop/sop2-presale.png'})">
+                <svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path
+                        d="M18.364 5.636a9 9 0 11-12.728 0M12 1v8m-4.5 3.5a4.5 4.5 0 009 0M8 14.5V17a4 4 0 008 0v-2.5" />
+                </svg>
+                <span class="sidebar-label">客服</span>
+            </button>
+            <div class="sidebar-popover">
+                <img src="/www-assets/sop/sop2-presale.png" loading="lazy" alt="售前客服" class="sidebar-popover-img">
+                <p class="sidebar-popover-text">扫码添加售前顾问</p>
+            </div>
+        </div>
+        <!-- 反馈 -->
+        <div class="sidebar-item" data-tooltip="意见反馈">
+            <a href="/help/#feedback" class="sidebar-btn">
+                <svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path
+                        d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                </svg>
+                <span class="sidebar-label">反馈</span>
+            </a>
+            <div class="sidebar-popover sidebar-popover-card">
+                <p class="sidebar-card-title">🎁 反馈有奖</p>
+                <div class="sidebar-card-body">
+                    <div class="sidebar-card-row"><span class="sidebar-card-tag tag-gray">💬 一般建议</span><span
+                            class="sidebar-card-value">+1 天专业版</span></div>
+                    <div class="sidebar-card-row"><span class="sidebar-card-tag tag-orange">🐛 Bug 报告</span><span
+                            class="sidebar-card-value">+3 天专业版</span></div>
+                    <div class="sidebar-card-row"><span class="sidebar-card-tag tag-red">🐛 严重 Bug</span><span
+                            class="sidebar-card-value">+7 天专业版</span></div>
+                    <div class="sidebar-card-row"><span class="sidebar-card-tag tag-green">💡 功能建议被采纳</span><span
+                            class="sidebar-card-value">+7 天专业版</span></div>
+                    <div class="sidebar-card-row"><span class="sidebar-card-tag tag-purple">🏆 重大缺陷/安全漏洞</span><span
+                            class="sidebar-card-value">+30 天专业版</span></div>
+                </div>
+                <p class="sidebar-card-footer">提交反馈 · 人工审核后发放奖励</p>
+            </div>
+        </div>
+        <!-- 分隔线 -->
+        <div class="sidebar-divider"></div>
+        <!-- 公众号 -->
+        <div class="sidebar-item" data-tooltip="微信公众号">
+            <button class="sidebar-btn"
+                onclick="QRModal.open({title:'微信公众号',description:'关注「审小智」公众号，获取审计干货与产品动态',imageUrl:'/assets/social/qr-wechat-mp.png'})">
+                <svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path
+                        d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z" />
+                </svg>
+                <span class="sidebar-label">公众号</span>
+            </button>
+            <div class="sidebar-popover">
+                <img src="/assets/social/qr-wechat-mp.png" loading="lazy" alt="微信公众号" class="sidebar-popover-img">
+                <p class="sidebar-popover-text">关注「审小智」公众号</p>
+            </div>
+        </div>
+        <!-- 小红书 -->
+        <div class="sidebar-item" data-tooltip="小红书">
+            <button class="sidebar-btn"
+                onclick="QRModal.open({title:'小红书',description:'关注「审小智」小红书，发现审计新方式',imageUrl:'/assets/social/qr-xiaohongshu.png'})">
+                <svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path
+                        d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                </svg>
+                <span class="sidebar-label">小红书</span>
+            </button>
+            <div class="sidebar-popover">
+                <img src="/assets/social/qr-xiaohongshu.png" loading="lazy" alt="小红书" class="sidebar-popover-img">
+                <p class="sidebar-popover-text">关注「审小智」小红书</p>
+            </div>
+        </div>
+        <!-- 抖音号 -->
+        <div class="sidebar-item" data-tooltip="抖音号">
+            <button class="sidebar-btn"
+                onclick="QRModal.open({title:'抖音号',description:'关注「审小智」抖音号，每周审计知识分享',imageUrl:'/assets/social/qr-douyin.png'})">
+                <svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path
+                        d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2z" />
+                </svg>
+                <span class="sidebar-label">抖音</span>
+            </button>
+            <div class="sidebar-popover">
+                <img src="/assets/social/qr-douyin.png" loading="lazy" alt="抖音号" class="sidebar-popover-img">
+                <p class="sidebar-popover-text">关注「审小智」抖音号</p>
+            </div>
+        </div>
+        <!-- 分隔线 -->
+        <div class="sidebar-divider"></div>
+        <!-- 回到顶部 -->
+        <div class="sidebar-item" data-tooltip="回到顶部">
+            <button class="sidebar-btn" id="sidebar-back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+                <svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M5 15l7-7 7 7" />
+                </svg>
+                <span class="sidebar-label">顶部</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- 旧 contact-modal 和 chat-fab 已移除，统一使用 QRModal 组件 -->
+
+    <!-- Scripts -->
+    <script src="js/config.js"></script>
+    <!-- 支付弹窗依赖 (首页"选择XX版"按钮直接付费) -->
+    <script src="/js/utils.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/qrcodegen.min.js"></script>
+    <script src="/js/unified-pay-modal.js?v=20260412a"></script>
+    <link rel="stylesheet" href="/css/unified-pay-modal.css?v=20260412a">
+    <!-- BillingV8 — 套餐定价 / 配额数据(从 /api/v1/plans 同步 DB) -->
+    <script src="/js/billing-v8.js?v=20260509b"></script>
+    <!-- 首页定价卡片 DB 同步(用 BillingV8 真值替换硬编码价格) -->
+    <script src="/js/homepage-pricing-sync.js?v=20260618a"></script>
+    <!-- 首页登录状态检测 -->
+    <script>
+            (function () {
+                try {
+                    var auth = localStorage.getItem('opencpai_auth');
+                    var token = localStorage.getItem('access_token');
+                    if (auth && token) {
+                        var loginBtn = document.getElementById('home-login-btn');
+                        var tryBtn = document.getElementById('home-try-btn');
+                        var wsBtn = document.getElementById('home-workspace-btn');
+                        if (loginBtn) loginBtn.classList.add('hidden');
+                        if (tryBtn) tryBtn.classList.add('hidden');
+                        if (wsBtn) wsBtn.classList.remove('hidden');
+                    }
+                } catch (e) { }
+            })();
+    </script>
+    <!-- SOP 二维码弹窗组件（供 SOP1/SOP2 的 onclick 使用） -->
+    <script src="js/qr-modal.js"></script>
+    <!-- 首页交互模块 -->
+    <script src="js/homepage.js"></script>
+    <script src="js/chat.js"></script>
+    <!-- 注: chat.js 现仅用于联系开发者弹窗 + 首页动画，千问问答已移除 -->
+    <!-- 全局主题管理 -->
+    <script src="js/theme-manager.js"></script>
+    <!-- Chatwoot 客服 Widget -->
+    <script src="js/chatwoot-widget.js"></script>
+    <!-- 下载按钮平台自动检测 -->
+    <script>
+        (function () {
+            const ua = navigator.userAgent || '';
+            const isMac = /Macintosh|Mac OS/i.test(ua);
+            const platform = isMac ? 'macos' : 'windows';
+            const btn = document.getElementById('home-download-btn');
+            const iconWin = document.getElementById('home-dl-icon-win');
+            const iconMac = document.getElementById('home-dl-icon-mac');
+            const text = document.getElementById('home-dl-text');
+            if (btn) {
+                btn.href = '/api/download/desktop-app?platform=' + platform;
+                if (isMac && iconWin && iconMac) {
+                    iconWin.classList.add('hidden');
+                    iconMac.classList.remove('hidden');
+                    if (text) text.textContent = '下载 Mac 版';
+                }
+            }
+        })();
+    </script>
+    <!-- 权益包动态渲染 -->
+    <script>
+        (function () {
+            const box = document.getElementById('boost-cards-home');
+            if (!box) return;
+            const featuredClass = 'relative p-5 rounded-xl border border-accent-blue text-center bg-accent-blue/10 shadow-brand hover:scale-[1.02] transition-all duration-300 cursor-pointer block';
+            const normalClass = 'relative p-5 rounded-xl border border-white/5 text-center bg-bg-card shadow-card hover:shadow-brand hover:border-accent-blue/20 transition-all duration-300 cursor-pointer block';
+            fetch('/api/wallet/packages/public', { credentials: 'omit' })
+                .then(r => r.ok ? r.json() : Promise.reject(r.status))
+                .then(data => {
+                    const list = (data && data.packages) || [];
+                    if (!list.length) return;
+                    box.removeAttribute('data-loading');
+                    box.innerHTML = list.map(p => {
+                        const perCredit = p.boost_calls > 0 ? (p.price_yuan / p.boost_calls).toFixed(p.price_yuan / p.boost_calls < 1 ? 2 : 0) : '-';
+                        const featured = !!p.is_featured;
+                        return `
+                        <a href="/pricing/#boost" class="${featured ? featuredClass : normalClass}">
+                            ${featured ? '<span class="absolute -top-2.5 left-1/2 -translate-x-1/2 bg-gradient-brand text-white text-xs font-semibold px-3 py-0.5 rounded-full">⭐ 最受欢迎</span>' : ''}
+                            <p class="text-xs text-gray-500 mb-1">${featured ? '忙季必备' : '按需加量'}</p>
+                            <p class="font-display text-2xl font-bold text-white mb-0.5">¥${p.price_yuan}</p>
+                            <p class="text-sm font-semibold text-accent-blue mb-1">${p.name} · ${p.boost_calls}点</p>
+                            <p class="text-xs text-gray-500">¥${perCredit}/点</p>
+                        </a>`;
+                    }).join('');
+                })
+                .catch(err => {
+                    console.warn('权益包加载失败', err);
+                    box.innerHTML = '<div class="col-span-3 p-5 text-center text-sm text-gray-500">权益包信息加载失败，请到 <a href="/pricing/#boost" class="text-accent-blue underline">定价页</a> 查看</div>';
+                });
+        })();
+    </script>
+    <script>
+        // 🌓 主题切换图标同步
+        function updateThemeIcon() {
+            const isDark = ThemeManager.get() === 'dark';
+            document.getElementById('theme-icon-dark')?.classList.toggle('hidden', !isDark);
+            document.getElementById('theme-icon-light')?.classList.toggle('hidden', isDark);
+        }
+        updateThemeIcon();
+        window.addEventListener('themechange', updateThemeIcon);
+    </script>
+</body>
+
+</html>

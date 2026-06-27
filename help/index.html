@@ -1,0 +1,564 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>帮助中心 - OpenCPAi</title>
+    <meta name="description" content="OpenCPAi 审小智帮助中心：使用教程、常见问题、操作指南，助您快速上手AI审计底稿生成、智能预审、税审鉴证等功能。">
+    <link rel="canonical" href="https://www.opencpai.com/help/">
+    <meta property="og:url" content="https://www.opencpai.com/help/">
+    <link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+    <!-- 全局主题系统 -->
+    <link rel="stylesheet" href="/css/theme.css">
+    <!-- 浅色主题全局适配 -->
+    <link rel="stylesheet" href="/css/light-mode.css?v=20260529c">
+    <script src="/js/config.js"></script>
+    <script src="/js/tailwind.min.js"></script>
+    <script src="/js/tailwind-config.js"></script>
+    <style>
+        .glass-card {
+            background: rgba(23, 23, 23, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .glass-card:hover {
+            border-color: rgba(255, 255, 255, 0.15);
+            background: rgba(23, 23, 23, 0.8);
+        }
+
+        /* FAQ summary 整行可点击 */
+        details.glass-card>summary {
+            list-style: none;
+            cursor: pointer;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        details.glass-card>summary::-webkit-details-marker {
+            display: none;
+        }
+    </style>
+</head>
+
+<body class="bg-bg-dark text-white min-h-screen">
+    <!-- 导航栏 -->
+    <nav class="border-b border-white/5 bg-bg-dark/50 backdrop-blur-lg fixed top-0 w-full z-50">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center gap-3">
+                    <a href="/" class="flex items-center gap-2 hover:opacity-80 transition-opacity">
+                        <img src="/assets/logo-new.png" alt="审小智" class="w-7 h-7 rounded-lg">
+                        <span class="font-bold tracking-tight font-songti">审小智</span>
+                        <span class="text-sm text-gray-400 font-medium">OpenCPAi</span>
+                    </a>
+                    <span class="text-gray-600 text-sm">/</span>
+                    <span class="text-sm font-medium text-gray-200">帮助中心</span>
+                </div>
+                <div class="flex items-center gap-4">
+                    <a href="/" class="text-sm text-gray-400 hover:text-white transition-colors">返回官网</a>
+                    <a href="/chat/" class="text-sm text-gray-400 hover:text-white transition-colors">返回工作台</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="pt-24 pb-16 px-4 max-w-4xl mx-auto">
+        <!-- 标题 -->
+        <div class="text-center mb-12">
+            <h1 class="text-3xl font-bold mb-3">帮助中心</h1>
+            <p class="text-gray-400">有问题？我们来帮您解决</p>
+            <!-- 搜索框 -->
+            <div class="mt-6 max-w-lg mx-auto">
+                <div class="relative">
+                    <svg class="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" fill="none"
+                        stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                    </svg>
+                    <input id="help-search-input" type="search" placeholder="搜索帮助文章…"
+                        class="w-full pl-11 pr-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-gray-500 focus:outline-none focus:border-accent-blue/50 focus:ring-2 focus:ring-accent-blue/20 transition-all">
+                </div>
+                <p id="help-search-count" class="hidden text-xs text-gray-500 mt-2 text-center"></p>
+            </div>
+        </div>
+
+        <!-- 快速入口 -->
+        <div class="grid md:grid-cols-3 gap-6 mb-12">
+            <a href="/guide/" class="glass-card rounded-2xl p-6 text-center transition-all group">
+                <div
+                    class="w-14 h-14 rounded-xl bg-accent-blue/20 flex items-center justify-center text-3xl mx-auto mb-4">
+                    📖
+                </div>
+                <h3 class="font-semibold mb-2 group-hover:text-accent-blue transition-colors">使用指南</h3>
+                <p class="text-gray-400 text-sm">快速上手教程</p>
+            </a>
+            <a href="#faq" class="glass-card rounded-2xl p-6 text-center transition-all group">
+                <div
+                    class="w-14 h-14 rounded-xl bg-accent-purple/20 flex items-center justify-center text-3xl mx-auto mb-4">
+                    ❓
+                </div>
+                <h3 class="font-semibold mb-2 group-hover:text-accent-purple transition-colors">常见问题</h3>
+                <p class="text-gray-400 text-sm">FAQ 快速解答</p>
+            </a>
+            <a href="#feedback" class="glass-card rounded-2xl p-6 text-center transition-all group">
+                <div
+                    class="w-14 h-14 rounded-xl bg-accent-green/20 flex items-center justify-center text-3xl mx-auto mb-4">
+                    📝
+                </div>
+                <h3 class="font-semibold mb-2 group-hover:text-accent-green transition-colors">意见反馈</h3>
+                <p class="text-gray-400 text-sm">提交建议或问题</p>
+            </a>
+        </div>
+
+        <!-- ⚠️ 重要免责声明 -->
+        <section id="disclaimer" class="mb-12">
+            <div class="bg-red-500/10 border border-red-500/30 rounded-2xl p-6">
+                <h2 class="text-xl font-bold text-red-400 mb-4 flex items-center gap-2">
+                    <span>⚠️</span> 重要免责声明
+                </h2>
+                <div class="space-y-3 text-gray-300">
+                    <p><strong class="text-white">OpenCPAi 是一款 AI 辅助工具，不是审计服务、外包服务或人工代理服务。</strong></p>
+                    <ul class="list-disc pl-6 space-y-2">
+                        <li><strong>不承诺结果无误</strong>：AI 生成的所有内容可能存在错误、遗漏或不当之处，您必须进行专业复核后方可使用。</li>
+                        <li><strong>无人工介入</strong>：本服务不提供任何人工审核、人工修正或人工咨询服务，所有处理均由 AI 算法自动完成。</li>
+                        <li><strong>不替代专业判断</strong>：您作为执业注册会计师，应对最终审计结论和审计报告承担全部法律责任。</li>
+                        <li><strong>不构成专业意见</strong>：本服务生成的内容不构成会计、审计、税务或法律专业意见。</li>
+                    </ul>
+                    <p class="text-sm text-gray-400 mt-4">使用本服务即表示您已阅读并接受 <a href="/legal/terms.html"
+                            class="text-accent-blue hover:underline">用户服务协议</a> 中的全部免责声明。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 💡 产品定位说明 -->
+        <section id="positioning" class="mb-12">
+            <div class="bg-yellow-500/10 border border-yellow-500/30 rounded-2xl p-6">
+                <h2 class="text-xl font-bold text-yellow-400 mb-4 flex items-center gap-2">
+                    <span>💡</span> 产品定位说明
+                </h2>
+                <div class="grid md:grid-cols-2 gap-6 text-gray-300">
+                    <div class="flex items-start gap-3">
+                        <span class="text-green-400 text-xl">✅</span>
+                        <div>
+                            <p class="font-semibold text-white mb-1">OpenCPAi 是什么</p>
+                            <p class="text-sm">基于 AI 技术的审计辅助软件工具，帮助您提高数据清洗、底稿编制的工作效率。</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <span class="text-red-400 text-xl">❌</span>
+                        <div>
+                            <p class="font-semibold text-white mb-1">OpenCPAi 不是什么</p>
+                            <p class="text-sm">不是审计服务提供商、不是外包公司、不是人工代账服务、不是咨询公司。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 使用指南 (已独立为 /guide/ 页面) -->
+        <section id="guide" class="mb-16">
+            <h2 class="text-2xl font-bold mb-6 flex items-center gap-3">
+                <span class="text-2xl">📖</span> 使用指南
+            </h2>
+            <a href="/guide/"
+                class="glass-card rounded-xl p-6 flex items-center gap-4 hover:bg-white/10 transition-all group">
+                <div class="w-12 h-12 rounded-xl bg-accent-blue/20 flex items-center justify-center text-2xl shrink-0">
+                    📖</div>
+                <div>
+                    <h3 class="font-semibold group-hover:text-accent-blue transition-colors">查看完整使用指南</h3>
+                    <p class="text-gray-400 text-sm mt-1">包含快速上手、预审检查、单体财审、税审、合并审计、研发费用等全部模块的详细操作教程。</p>
+                </div>
+                <svg class="w-5 h-5 text-gray-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                </svg>
+            </a>
+        </section>
+
+        <!-- 常见问题 -->
+        <section id="faq" class="mb-16">
+            <h2 class="text-2xl font-bold mb-6 flex items-center gap-3">
+                <span class="text-2xl">❓</span> 常见问题
+            </h2>
+            <div class="space-y-4">
+                <!-- 免责相关问题 -->
+                <details class="glass-card rounded-xl p-5 cursor-pointer group border-l-4 border-red-500/50" open>
+                    <summary class="font-medium flex justify-between items-center text-red-300">
+                        ⚠️ OpenCPAi 生成的底稿和报告是否保证准确？
+                        <svg class="w-5 h-5 text-gray-400 group-open:rotate-180 transition-transform" fill="none"
+                            stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </summary>
+                    <p class="mt-3 text-gray-400 text-sm">
+                        <strong class="text-red-400">不保证。</strong>OpenCPAi 基于 AI
+                        技术自动生成内容，存在固有的技术局限性，可能产生错误、遗漏或不当结果。您必须对所有输出结果进行独立复核和专业判断后方可使用。我们明确声明<strong>不承诺结果无误</strong>。
+                    </p>
+                </details>
+                <details class="glass-card rounded-xl p-5 cursor-pointer group border-l-4 border-red-500/50">
+                    <summary class="font-medium flex justify-between items-center text-red-300">
+                        ⚠️ 使用 OpenCPAi 后审计报告出现问题，谁承担责任？
+                        <svg class="w-5 h-5 text-gray-400 group-open:rotate-180 transition-transform" fill="none"
+                            stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </summary>
+                    <p class="mt-3 text-gray-400 text-sm">
+                        <strong class="text-white">您作为执业注册会计师承担全部责任。</strong>OpenCPAi
+                        仅是辅助工具，最终的审计结论、审计报告及其后果由您承担全部法律责任。这与使用 Excel、Word 等其他办公工具是相同的——工具不替代您的专业判断和责任。
+                    </p>
+                </details>
+                <details class="glass-card rounded-xl p-5 cursor-pointer group border-l-4 border-red-500/50">
+                    <summary class="font-medium flex justify-between items-center text-red-300">
+                        ⚠️ OpenCPAi 是否提供人工审核或修正服务？
+                        <svg class="w-5 h-5 text-gray-400 group-open:rotate-180 transition-transform" fill="none"
+                            stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </summary>
+                    <p class="mt-3 text-gray-400 text-sm">
+                        <strong class="text-red-400">不提供。</strong>OpenCPAi 是纯软件工具服务，所有处理均由 AI
+                        算法自动完成，<strong>不提供任何形式的人工介入、人工审核或人工修正服务</strong>。我们不是外包公司，不是人工代账服务提供商。
+                    </p>
+                </details>
+                <details class="glass-card rounded-xl p-5 cursor-pointer group border-l-4 border-red-500/50">
+                    <summary class="font-medium flex justify-between items-center text-red-300">
+                        ⚠️ OpenCPAi 生成的内容是否构成专业意见？
+                        <svg class="w-5 h-5 text-gray-400 group-open:rotate-180 transition-transform" fill="none"
+                            stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </summary>
+                    <p class="mt-3 text-gray-400 text-sm">
+                        <strong
+                            class="text-red-400">不构成。</strong>本服务生成的任何内容（包括底稿、报告、检查结果等）均<strong>不构成会计、审计、税务或法律专业意见</strong>，不应作为专业决策的唯一依据。您应结合专业知识和实际情况进行独立判断。
+                    </p>
+                </details>
+
+                <!-- 无痕模式说明 -->
+                <details class="glass-card rounded-xl p-5 cursor-pointer group border-l-4 border-accent-green/50"
+                    id="storage-mode" open>
+                    <summary class="font-medium flex justify-between items-center text-accent-green">
+                        🛡️ 无痕模式是什么？数据如何保护？
+                        <svg class="w-5 h-5 text-gray-400 group-open:rotate-180 transition-transform" fill="none"
+                            stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </summary>
+                    <div class="mt-4 space-y-4">
+                        <p class="text-gray-300 text-sm">OpenCPAi 采用<strong
+                                class="text-accent-green">无痕模式</strong>运行，最大程度保护您的数据安全与隐私：</p>
+
+                        <!-- 特性列表 -->
+                        <div class="space-y-3">
+                            <div class="flex items-start gap-3 bg-white/5 rounded-lg p-3">
+                                <svg class="w-5 h-5 text-emerald-400 mt-0.5 flex-shrink-0" fill="none"
+                                    stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                                </svg>
+                                <div>
+                                    <p class="text-sm font-medium text-white">不存储用户上传资料</p>
+                                    <p class="text-xs text-gray-400 mt-0.5">您上传的文件仅用于当次处理，处理完毕后自动清理，服务器不保留任何原始文件</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3 bg-white/5 rounded-lg p-3">
+                                <svg class="w-5 h-5 text-emerald-400 mt-0.5 flex-shrink-0" fill="none"
+                                    stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                                </svg>
+                                <div>
+                                    <p class="text-sm font-medium text-white">生成文件限时保留</p>
+                                    <p class="text-xs text-gray-400 mt-0.5">系统生成的底稿、报告等文件按您的套餐期限保留（7-730天），到期后自动删除</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3 bg-white/5 rounded-lg p-3">
+                                <svg class="w-5 h-5 text-emerald-400 mt-0.5 flex-shrink-0" fill="none"
+                                    stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                                </svg>
+                                <div>
+                                    <p class="text-sm font-medium text-white">全程加密传输</p>
+                                    <p class="text-xs text-gray-400 mt-0.5">所有数据传输均通过 HTTPS 加密保护，防止中间人攻击</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3 bg-white/5 rounded-lg p-3">
+                                <svg class="w-5 h-5 text-emerald-400 mt-0.5 flex-shrink-0" fill="none"
+                                    stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                                </svg>
+                                <div>
+                                    <p class="text-sm font-medium text-white">隐私安全等级最高</p>
+                                    <p class="text-xs text-gray-400 mt-0.5">不提供云存储模式，从根本上杜绝用户数据在云端长期留存的风险</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 保留期说明 -->
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-sm border-collapse">
+                                <thead>
+                                    <tr class="border-b border-white/10">
+                                        <th class="text-left py-2 px-3 text-gray-400">数据类型</th>
+                                        <th class="text-center py-2 px-3 text-gray-400">保留策略</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="text-gray-400">
+                                    <tr class="border-b border-white/5">
+                                        <td class="py-2 px-3">用户上传的原始文件</td>
+                                        <td class="text-center py-2 px-3 text-accent-green">处理完毕即删除，不保留</td>
+                                    </tr>
+                                    <tr class="border-b border-white/5">
+                                        <td class="py-2 px-3">系统生成的底稿/报告</td>
+                                        <td class="text-center py-2 px-3">按套餐保留 7-730 天后自动删除</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2 px-3">对话记录</td>
+                                        <td class="text-center py-2 px-3">仅在登录状态下保留，用于您的使用便利</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- 提示 -->
+                        <div class="bg-accent-green/10 border border-accent-green/30 rounded-lg p-4">
+                            <p class="font-medium text-accent-green mb-2">💡 温馨提示</p>
+                            <p class="text-gray-400 text-sm">请在生成文件的保留期内及时下载您需要的底稿和报告。超过保留期后，文件将自动删除且无法恢复。</p>
+                        </div>
+                    </div>
+                </details>
+
+                <!-- 功能相关问题 -->
+                <details class="glass-card rounded-xl p-5 cursor-pointer group">
+                    <summary class="font-medium flex justify-between items-center">
+                        支持哪些财务软件导出的文件？
+                        <svg class="w-5 h-5 text-gray-400 group-open:rotate-180 transition-transform" fill="none"
+                            stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </summary>
+                    <p class="mt-3 text-gray-400 text-sm">
+                        支持金蝶K3/KIS、用友U8/NC、SAP、浪潮、速达、管家婆等20+种主流财务软件导出的Excel格式，准确率超过99%。</p>
+                </details>
+                <details class="glass-card rounded-xl p-5 cursor-pointer group">
+                    <summary class="font-medium flex justify-between items-center">
+                        文件上传失败怎么办？
+                        <svg class="w-5 h-5 text-gray-400 group-open:rotate-180 transition-transform" fill="none"
+                            stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </summary>
+                    <div class="mt-3 text-gray-400 text-sm space-y-2">
+                        <p>请检查以下几点：</p>
+                        <ul class="list-disc list-inside space-y-1">
+                            <li>文件格式是否为 .xlsx 或 .xls</li>
+                            <li>文件大小是否超过上传限制（免费版50MB，最高500MB，详见套餐说明）</li>
+                            <li>文件是否损坏（尝试用Excel打开）</li>
+                            <li>网络连接是否正常</li>
+                        </ul>
+                        <p>如问题仍未解决，请联系客服并提供文件样本。</p>
+                    </div>
+                </details>
+                <details class="glass-card rounded-xl p-5 cursor-pointer group">
+                    <summary class="font-medium flex justify-between items-center">
+                        生成的底稿可以修改吗？
+                        <svg class="w-5 h-5 text-gray-400 group-open:rotate-180 transition-transform" fill="none"
+                            stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </summary>
+                    <p class="mt-3 text-gray-400 text-sm">
+                        当然可以！生成的底稿是标准Excel格式（.xlsx），您可以在本地用Excel打开并自由编辑。我们建议您在最终定稿前仔细复核。</p>
+                </details>
+                <details class="glass-card rounded-xl p-5 cursor-pointer group">
+                    <summary class="font-medium flex justify-between items-center">
+                        数据会被保存吗？安全吗？
+                        <svg class="w-5 h-5 text-gray-400 group-open:rotate-180 transition-transform" fill="none"
+                            stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </summary>
+                    <p class="mt-3 text-gray-400 text-sm">
+                        我们采用"本地优先"架构，您上传的财务数据仅用于处理，处理完成后临时文件会被立即删除。所有传输使用HTTPS加密，存储使用AES-256加密。详见<a
+                            href="/legal/privacy.html" class="text-accent-blue hover:underline">隐私政策</a>。</p>
+                </details>
+                <details class="glass-card rounded-xl p-5 cursor-pointer group">
+                    <summary class="font-medium flex justify-between items-center">
+                        如何升级套餐？
+                        <svg class="w-5 h-5 text-gray-400 group-open:rotate-180 transition-transform" fill="none"
+                            stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </summary>
+                    <p class="mt-3 text-gray-400 text-sm">点击左下角头像 → 升级套餐，或访问<a href="/pricing/"
+                            class="text-accent-blue hover:underline nav-pricing-link"
+                            style="display: none;">定价页面</a><span class="nav-pricing-hidden">会员中心</span>选择适合您的方案。支持微信支付。
+                    </p>
+                </details>
+                <details class="glass-card rounded-xl p-5 cursor-pointer group">
+                    <summary class="font-medium flex justify-between items-center">
+                        配额用完了怎么办？
+                        <svg class="w-5 h-5 text-gray-400 group-open:rotate-180 transition-transform" fill="none"
+                            stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </summary>
+                    <p class="mt-3 text-gray-400 text-sm">您可以升级到更高套餐获取更多每月点数，或购买权益包补充额外点数（当月有效）。免费版用户每月1日自动重置配额。</p>
+                </details>
+            </div>
+        </section>
+
+        <!-- 联系我们 -->
+        <section id="contact" class="mb-16">
+            <h2 class="text-2xl font-bold mb-6 flex items-center gap-3">
+                <span class="text-2xl">💬</span> 联系我们
+            </h2>
+            <div class="grid md:grid-cols-2 gap-6">
+                <a href="/settings/main.html#myfeedback"
+                    class="glass-card rounded-xl p-6 block hover:bg-white/[0.08] transition-colors">
+                    <h4 class="font-semibold mb-4 flex items-center gap-2">
+                        <span class="text-xl">📝</span> 站内反馈
+                    </h4>
+                    <p class="text-gray-400 text-sm mb-3">提交问题或建议，管理员站内回复</p>
+                    <span class="text-accent-blue text-sm">前往「设置 → 我的反馈」 →</span>
+                </a>
+                <div class="glass-card rounded-xl p-6">
+                    <h4 class="font-semibold mb-4 flex items-center gap-2">
+                        <span class="text-xl">💼</span> 商务合作
+                    </h4>
+                    <p class="text-gray-400 text-sm mb-3">旗舰版、定制开发等合作</p>
+                    <p class="text-accent-blue text-sm">微信：opencpai</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 反馈表单 -->
+        <section id="feedback">
+            <h2 class="text-2xl font-bold mb-6 flex items-center gap-3">
+                <span class="text-2xl">📝</span> 意见反馈
+            </h2>
+            <div class="glass-card rounded-xl p-6">
+                <form id="feedback-form" class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-300 mb-2">反馈类型</label>
+                        <select id="feedback-type" required
+                            class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white focus:outline-none focus:border-accent-purple transition-colors">
+                            <option value="">请选择</option>
+                            <option value="bug">🐞 Bug 报告</option>
+                            <option value="feature">💡 功能建议</option>
+                            <option value="question">❓ 使用问题</option>
+                            <option value="other">📝 其他</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-300 mb-2">详细描述</label>
+                        <textarea id="feedback-content" required rows="4" maxlength="2000"
+                            placeholder="请详细描述您遇到的问题或建议..."
+                            class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-gray-500 focus:outline-none focus:border-accent-purple transition-colors resize-none"></textarea>
+                    </div>
+                    <button type="submit"
+                        class="w-full py-3 bg-accent-blue rounded-xl font-semibold hover:opacity-90 transition-opacity">
+                        提交反馈
+                    </button>
+                    <p class="text-center text-xs text-gray-500">提交后可在「<a href="/settings/main.html#myfeedback"
+                            class="text-accent-blue hover:underline">设置 → 我的反馈</a>」查看进度和管理员回复</p>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        document.getElementById('feedback-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const type = document.getElementById('feedback-type').value;
+            const content = document.getElementById('feedback-content').value;
+            const btn = e.target.querySelector('button[type="submit"]');
+
+            if (!type || !content) {
+                alert('请填写反馈类型和详细描述');
+                return;
+            }
+
+            btn.disabled = true;
+            btn.textContent = '提交中...';
+
+            const catLabels = { bug: 'Bug报告', feature: '功能建议', question: '使用问题', other: '其他' };
+            try {
+                const resp = await fetch('/api/feedback', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        category: type,
+                        title: `[${catLabels[type] || type}] ${content.length > 60 ? content.substring(0, 60) + '…' : content}`,
+                        content: content,
+                        page_url: window.location.href,
+                    }),
+                });
+                const data = await resp.json();
+                if (resp.ok && data.success) {
+                    btn.textContent = '✓ 提交成功';
+                    btn.classList.remove('bg-accent-blue');
+                    btn.classList.add('bg-green-600');
+                    e.target.reset();
+                    setTimeout(() => {
+                        btn.disabled = false;
+                        btn.textContent = '提交反馈';
+                        btn.classList.add('bg-accent-blue');
+                        btn.classList.remove('bg-green-600');
+                    }, 3000);
+                } else {
+                    throw new Error(data.detail || '提交失败');
+                }
+            } catch (err) {
+                alert('提交失败: ' + err.message);
+                btn.disabled = false;
+                btn.textContent = '提交反馈';
+            }
+        });
+    </script>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/5 py-6 mt-12 text-center text-gray-500 text-sm">
+        <p>审小智 OpenCPAi · 懂审计，更懂你</p>
+    </footer>
+
+    <!-- 定价链接显示控制 -->
+    <script>
+        if (window.OpenCPAiConfig && window.OpenCPAiConfig.SHOW_PRICING) {
+            document.querySelectorAll('.nav-pricing-link').forEach(el => el.style.display = '');
+            document.querySelectorAll('.nav-pricing-hidden').forEach(el => el.style.display = 'none');
+        }
+    </script>
+    <!-- 全局主题管理 -->
+    <script>
+        localStorage.setItem("opencpai-theme", "light");
+    </script>
+    <script src="/js/theme-manager.js?v=20260627b"></script>
+    <!-- Chatwoot 客服 Widget -->
+    <script src="/js/chatwoot-widget.js"></script>
+    <!-- 搜索过滤JS -->
+    <script>
+        document.getElementById('help-search-input').addEventListener('input', function (e) {
+            const q = e.target.value.toLowerCase().trim();
+            const countEl = document.getElementById('help-search-count');
+            // 过滤FAQ区域
+            const sections = document.querySelectorAll('#faq .space-y-4 > details, #guide .space-y-4 > .glass-card');
+            let visible = 0;
+            sections.forEach(el => {
+                const text = el.textContent.toLowerCase();
+                const match = q === '' || text.includes(q);
+                el.style.display = match ? '' : 'none';
+                if (match) visible++;
+            });
+            if (q && countEl) {
+                countEl.textContent = `找到 ${visible} 个结果`;
+                countEl.classList.remove('hidden');
+            } else if (countEl) {
+                countEl.classList.add('hidden');
+            }
+        });
+    </script>
+</body>
+
+</html>

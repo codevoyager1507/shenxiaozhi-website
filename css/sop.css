@@ -1,0 +1,938 @@
+/**
+ * sop.css — SOP 服务入口专用样式
+ * ====================================================
+ * 职责：
+ *   1. QRModal 弹窗样式（遮罩 + 居中卡片 + 响应式）
+ *   2. SOP1 官网社群专区
+ *   3. SOP2 官网悬浮按钮
+ *   4. SOP3/SOP4 工作台侧边栏入口
+ *
+ * 品牌色：科技蓝 #0A3E6F / 品牌蓝 var(--brand-primary)
+ *         金色 #D4AF37（SOP4 尊享专属）
+ * ====================================================
+ */
+
+/* ==============================================
+   1. QRModal 弹窗
+   ============================================== */
+
+#qr-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    /* 默认隐藏 */
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+#qr-modal-overlay.qr-modal-visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+.qr-modal-box {
+    background: var(--bg-elevated, #262626);
+    border: 1px solid var(--border-default, rgba(255, 255, 255, 0.08));
+    border-radius: 1rem;
+    padding: 1.5rem;
+    max-width: 360px;
+    width: 90%;
+    box-shadow: var(--shadow-lg, 0 10px 15px rgba(0, 0, 0, 0.5));
+    transform: scale(0.92) translateY(10px);
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+#qr-modal-overlay.qr-modal-visible .qr-modal-box {
+    transform: scale(1) translateY(0);
+}
+
+.qr-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.qr-modal-title {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--text-primary, #FAFAFA);
+    margin: 0;
+}
+
+.qr-modal-close {
+    background: none;
+    border: none;
+    color: var(--text-tertiary, #737373);
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 6px;
+    transition: color 0.2s, background-color 0.2s;
+    line-height: 0;
+}
+
+.qr-modal-close:hover {
+    color: var(--text-primary, #FAFAFA);
+    background-color: var(--hover-overlay, rgba(255, 255, 255, 0.05));
+}
+
+.qr-modal-img-wrap {
+    display: flex;
+    justify-content: center;
+    padding: 0.5rem 0;
+}
+
+.qr-modal-img {
+    width: 260px;
+    height: 260px;
+    border-radius: 0.75rem;
+    background: #fff;
+    padding: 8px;
+    object-fit: contain;
+}
+
+.qr-modal-desc {
+    text-align: center;
+    color: var(--text-secondary, #A3A3A3);
+    font-size: 0.875rem;
+    margin: 0.75rem 0 0;
+    line-height: 1.5;
+}
+
+/* ==============================================
+   2. SOP1 — 官网社群专区
+   ============================================== */
+
+.sop-community-section {
+    position: relative;
+}
+
+.text-sop-blue {
+    color: var(--brand-primary, #3B82F6);
+}
+
+/* SOP1 二维码内联展示 */
+.sop-qr-inline-wrap {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1.5rem 2rem;
+    border: 1px solid var(--border-default, rgba(255, 255, 255, 0.1));
+    border-radius: 1rem;
+    background: var(--bg-elevated, #262626);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.sop-qr-inline-wrap:hover {
+    border-color: var(--brand-primary, #3B82F6);
+    box-shadow: 0 4px 24px rgba(59, 130, 246, 0.15);
+    transform: translateY(-2px);
+}
+
+.sop-qr-inline-img {
+    width: 180px;
+    height: 180px;
+    border-radius: 0.75rem;
+    background: #fff;
+    padding: 8px;
+    object-fit: contain;
+}
+
+.sop-qr-inline-hint {
+    color: var(--text-primary, #FAFAFA);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    margin: 0;
+}
+
+.sop-qr-inline-sub {
+    color: var(--text-tertiary, #737373);
+    font-size: 0.8125rem;
+    margin: 0;
+}
+
+/* 旧的按钮样式保留兼容 */
+.sop-community-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 2rem;
+    border: 1px solid var(--brand-primary, #3B82F6);
+    border-radius: 0.75rem;
+    background: transparent;
+    color: var(--brand-primary, #3B82F6);
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.sop-community-btn:hover {
+    background: var(--brand-primary, #3B82F6);
+    color: #fff;
+    box-shadow: 0 4px 20px rgba(59, 130, 246, 0.3);
+}
+
+.sop-btn-icon {
+    font-size: 1.25rem;
+}
+
+/* ==============================================
+   3. 右侧悬浮侧边栏（企查查风格）
+   ============================================== */
+
+.site-sidebar {
+    position: fixed;
+    right: 0;
+    bottom: 2rem;
+    top: auto;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: var(--bg-elevated, #1e1e1e);
+    border: 1px solid var(--border-default, rgba(255, 255, 255, 0.08));
+    border-right: none;
+    border-radius: 0.5rem 0 0 0.5rem;
+    box-shadow: -2px 0 16px rgba(0, 0, 0, 0.3);
+    padding: 0.25rem 0;
+    overflow: visible;
+}
+
+.sidebar-item {
+    position: relative;
+    width: 100%;
+}
+
+.sidebar-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.125rem;
+    width: 56px;
+    padding: 0.625rem 0;
+    background: none;
+    border: none;
+    color: var(--text-secondary, #a3a3a3);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-decoration: none;
+}
+
+.sidebar-btn:hover {
+    color: var(--brand-primary, #3B82F6);
+    background: rgba(59, 130, 246, 0.08);
+}
+
+/* 邀请按钮特殊样式 — 黄色强调 */
+.sidebar-btn-invite {
+    color: #F59E0B;
+}
+
+.sidebar-btn-invite:hover {
+    color: #FBBF24;
+    background: rgba(245, 158, 11, 0.12);
+}
+
+.sidebar-invite-badge {
+    position: absolute;
+    top: 4px;
+    right: 6px;
+    min-width: 16px;
+    height: 16px;
+    padding: 0 4px;
+    border-radius: 8px;
+    background: #EF4444;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 16px;
+    text-align: center;
+    display: none;
+}
+
+.sidebar-invite-popover.sidebar-popover-card {
+    bottom: auto;
+    top: -0.5rem;
+    min-width: 280px;
+    padding: 1.25rem 1.5rem;
+}
+
+/* 邀请卡片 tag 固定宽度，消除左侧空白 */
+.sidebar-invite-popover .sidebar-card-tag {
+    min-width: 4.5rem;
+}
+
+.sidebar-invite-popover::after {
+    bottom: auto;
+    top: 1.25rem;
+}
+
+.sidebar-icon {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+}
+
+.sidebar-label {
+    font-size: 0.625rem;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+.sidebar-divider {
+    width: 32px;
+    height: 1px;
+    margin: 0.125rem auto;
+    background: var(--border-default, rgba(255, 255, 255, 0.08));
+}
+
+/* 左侧弹出二维码浮层 */
+.sidebar-popover {
+    position: absolute;
+    right: calc(100% + 10px);
+    bottom: -0.5rem;
+    transform: scale(0.92);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1.5rem;
+    background: var(--bg-elevated, #262626);
+    border: 1px solid var(--border-default, rgba(255, 255, 255, 0.1));
+    border-radius: 1rem;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    white-space: nowrap;
+}
+
+/* 右侧小三角箭头 */
+.sidebar-popover::after {
+    content: '';
+    position: absolute;
+    right: -6px;
+    bottom: 1.25rem;
+    transform: rotate(45deg);
+    width: 12px;
+    height: 12px;
+    background: var(--bg-elevated, #262626);
+    border-right: 1px solid var(--border-default, rgba(255, 255, 255, 0.1));
+    border-top: 1px solid var(--border-default, rgba(255, 255, 255, 0.1));
+}
+
+.sidebar-item:hover .sidebar-popover {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: scale(1);
+}
+
+.sidebar-popover-img {
+    max-width: 260px;
+    width: 260px;
+    height: auto;
+    border-radius: 0.75rem;
+    background: #fff;
+    padding: 8px;
+}
+
+.sidebar-popover-text {
+    color: var(--text-secondary, #A3A3A3);
+    font-size: 0.8125rem;
+    margin: 0;
+    text-align: center;
+}
+
+/* 反馈激励卡片 popover */
+.sidebar-popover-card {
+    padding: 1rem 1.25rem;
+    min-width: 240px;
+}
+
+.sidebar-card-title {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--text-primary, #e5e5e5);
+    margin: 0 0 0.625rem 0;
+    text-align: center;
+}
+
+.sidebar-card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.sidebar-card-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.sidebar-card-tag {
+    font-size: 0.6875rem;
+    padding: 0.1875rem 0.625rem;
+    border-radius: 9999px;
+    font-weight: 500;
+    white-space: nowrap;
+    text-align: center;
+}
+
+/* 统一中性暗底 + 浅色字，干净不花哨 */
+.sidebar-card-tag.tag-gray,
+.sidebar-card-tag.tag-orange,
+.sidebar-card-tag.tag-red,
+.sidebar-card-tag.tag-green,
+.sidebar-card-tag.tag-purple {
+    background: rgba(255, 255, 255, 0.08);
+    color: #d4d4d4;
+}
+
+.sidebar-card-value {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #fbbf24;
+    white-space: nowrap;
+}
+
+.sidebar-card-value.val-gray {
+    color: #a3a3a3;
+    font-weight: 400;
+}
+
+.sidebar-card-footer {
+    font-size: 0.6875rem;
+    color: var(--text-tertiary, #737373);
+    margin: 0.625rem 0 0 0;
+    text-align: center;
+}
+
+/* 旧样式保留兼容 — sop-float-btn 等 */
+.sop-float-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.25rem;
+
+    background: linear-gradient(135deg, #0A3E6F, var(--brand-primary, #3B82F6));
+    color: #fff;
+    border: none;
+    border-radius: 2rem;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(10, 62, 111, 0.4);
+    transition: all 0.3s ease;
+}
+
+.sop-float-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 24px rgba(10, 62, 111, 0.55);
+}
+
+.sop-float-icon {
+    font-size: 1.125rem;
+}
+
+.sop-float-label {
+    /* 移动端通过 @media 隐藏文字，桌面端正常显示 */
+    white-space: nowrap;
+}
+
+/* ---------- Hover QR 浮层（帮助区域按钮） ---------- */
+.sop-hover-qr-wrap {
+    position: relative;
+    display: inline-flex;
+}
+
+.sop-hover-qr-popover {
+    position: absolute;
+    bottom: calc(100% + 12px);
+    left: 50%;
+    transform: translateX(-50%) scale(0.92);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1rem;
+    background: var(--bg-elevated, #262626);
+    border: 1px solid var(--border-default, rgba(255, 255, 255, 0.1));
+    border-radius: 0.75rem;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    z-index: 100;
+}
+
+/* 底部小三角箭头 */
+.sop-hover-qr-popover::after {
+    content: '';
+    position: absolute;
+    bottom: -6px;
+    left: 50%;
+    transform: translateX(-50%) rotate(45deg);
+    width: 12px;
+    height: 12px;
+    background: var(--bg-elevated, #262626);
+    border-right: 1px solid var(--border-default, rgba(255, 255, 255, 0.1));
+    border-bottom: 1px solid var(--border-default, rgba(255, 255, 255, 0.1));
+}
+
+.sop-hover-qr-wrap:hover .sop-hover-qr-popover {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateX(-50%) scale(1);
+}
+
+.sop-hover-qr-img {
+    max-width: 200px;
+    width: auto;
+    height: auto;
+    border-radius: 0.5rem;
+    background: #fff;
+    padding: 8px;
+}
+
+.sop-hover-qr-text {
+    color: var(--text-secondary, #A3A3A3);
+    font-size: 0.8125rem;
+    margin: 0;
+    text-align: center;
+    white-space: nowrap;
+}
+
+/* hover 浮层大尺寸二维码（联系开发者等场景） */
+.sop-hover-qr-img-lg {
+    max-width: 240px;
+    width: 240px;
+    height: auto;
+    padding: 10px;
+}
+
+/* ---------- Hover QR 浮层（右下角悬浮按钮） ---------- */
+.sop-float-wrap {
+    position: fixed;
+    right: 1.5rem;
+    bottom: 1.5rem;
+    z-index: 1000;
+}
+
+.sop-float-wrap .sop-float-btn {
+    position: static;
+}
+
+.sop-float-qr-popover {
+    position: absolute;
+    bottom: calc(100% + 12px);
+    right: 0;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: scale(0.92) translateY(4px);
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1rem;
+    background: var(--bg-elevated, #262626);
+    border: 1px solid var(--border-default, rgba(255, 255, 255, 0.1));
+    border-radius: 0.75rem;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+/* 底部小三角（右对齐） */
+.sop-float-qr-popover::after {
+    content: '';
+    position: absolute;
+    bottom: -6px;
+    right: 24px;
+    transform: rotate(45deg);
+    width: 12px;
+    height: 12px;
+    background: var(--bg-elevated, #262626);
+    border-right: 1px solid var(--border-default, rgba(255, 255, 255, 0.1));
+    border-bottom: 1px solid var(--border-default, rgba(255, 255, 255, 0.1));
+}
+
+.sop-float-wrap:hover .sop-float-qr-popover {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: scale(1) translateY(0);
+}
+
+/* ---------- 双二维码面板（社群+客服） ---------- */
+.sop-float-dual {
+    flex-direction: row;
+    gap: 0;
+    padding: 1.25rem;
+    min-width: 360px;
+}
+
+.sop-dual-card {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.5rem;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.sop-dual-card:hover {
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.sop-dual-qr-img {
+    width: 140px;
+    height: 140px;
+    border-radius: 0.5rem;
+    background: #fff;
+    padding: 6px;
+    object-fit: contain;
+}
+
+.sop-dual-title {
+    color: var(--text-primary, #FAFAFA);
+    font-size: 0.875rem;
+    font-weight: 600;
+    margin: 0;
+    white-space: nowrap;
+}
+
+.sop-dual-desc {
+    color: var(--text-tertiary, #737373);
+    font-size: 0.75rem;
+    margin: 0;
+    white-space: nowrap;
+}
+
+.sop-dual-divider {
+    width: 1px;
+    align-self: stretch;
+    margin: 0.5rem 0.75rem;
+    background: var(--border-default, rgba(255, 255, 255, 0.1));
+}
+
+/* ==============================================
+   4. SOP3/SOP4 — 工作台侧边栏入口（内嵌模式）
+   ============================================== */
+
+/* 侧边栏内嵌面板（替代旧的悬浮模式） */
+.sop-sidebar-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 0.375rem 0.5rem;
+    border-top: 1px solid var(--border-default, rgba(255, 255, 255, 0.05));
+}
+
+/* 旧悬浮面板样式保留兼容（回退用） */
+.sop-support-panel {
+    position: fixed;
+    right: 1.5rem;
+    bottom: 8rem;
+    z-index: 900;
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+    padding: 0;
+}
+
+/* 侧边栏内嵌按钮样式 */
+.sop-sidebar-entry {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: 100%;
+    padding: 0.5rem 0.625rem;
+    border: none;
+    border-radius: 0.5rem;
+    background: transparent;
+    color: var(--text-secondary, #A3A3A3);
+    font-size: 0.8125rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.sop-sidebar-entry:hover {
+    background: var(--hover-overlay, rgba(255, 255, 255, 0.05));
+    color: var(--text-primary, #FAFAFA);
+}
+
+/* SOP4 尊享专属 — 金色高亮 */
+.sop-sidebar-entry--premium {
+    color: #D4AF37;
+    background: linear-gradient(135deg, rgba(212, 175, 55, 0.06), transparent);
+}
+
+.sop-sidebar-entry--premium:hover {
+    background: linear-gradient(135deg, rgba(212, 175, 55, 0.12), rgba(212, 175, 55, 0.04));
+    color: #E8C84A;
+}
+
+/* 旧的悬浮按钮样式保留（兼容旧 class 名） */
+.sop-sidebar-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+
+    padding: 0.625rem 1.25rem;
+    border: 1px solid var(--border-default, rgba(255, 255, 255, 0.12));
+    border-radius: 2rem;
+    background: var(--bg-elevated, #262626);
+    color: var(--text-secondary, #A3A3A3);
+    font-size: 0.875rem;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    text-align: left;
+    white-space: nowrap;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+}
+
+.sop-sidebar-btn:hover {
+    background: var(--bg-elevated, #333);
+    color: var(--text-primary, #FAFAFA);
+    border-color: var(--border-hover, rgba(255, 255, 255, 0.2));
+    transform: translateY(-1px);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+}
+
+/* SOP4 尊享专属 — 金色高亮 */
+.sop-sidebar-btn--premium {
+    border-color: #D4AF37;
+    color: #D4AF37;
+    background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(212, 175, 55, 0.04));
+}
+
+.sop-sidebar-btn--premium:hover {
+    background: linear-gradient(135deg, rgba(212, 175, 55, 0.2), rgba(212, 175, 55, 0.1));
+    color: #E8C84A;
+    border-color: #E8C84A;
+    box-shadow: 0 4px 16px rgba(212, 175, 55, 0.2);
+}
+
+.sop-sidebar-icon {
+    flex-shrink: 0;
+    font-size: 1rem;
+}
+
+.sop-sidebar-label {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* ==============================================
+   5. 响应式
+   ============================================== */
+
+@media (max-width: 768px) {
+
+    /* 右下角面板移动端缩进 */
+    .sop-support-panel {
+        right: 1rem;
+        bottom: 1rem;
+    }
+
+    /* 弹窗宽度占 80% */
+    .qr-modal-box {
+        width: 80%;
+        max-width: 320px;
+    }
+
+    .qr-modal-img {
+        width: 220px;
+        height: 220px;
+    }
+
+    /* SOP1 内联二维码移动端缩小 */
+    .sop-qr-inline-img {
+        width: 150px;
+        height: 150px;
+    }
+
+    .sop-qr-inline-wrap {
+        padding: 1rem 1.5rem;
+    }
+
+    /* 悬浮按钮只展示图标 */
+    .sop-float-label {
+        display: none;
+    }
+
+    .sop-float-wrap {
+        right: 1rem;
+        bottom: 1rem;
+    }
+
+    .sop-float-btn {
+        padding: 0.875rem;
+        border-radius: 50%;
+    }
+
+    /* 移动端禁用 hover 浮层（触屏无 hover） */
+    .sop-hover-qr-popover,
+    .sop-float-qr-popover,
+    .sidebar-popover {
+        display: none;
+    }
+
+    /* 移动端隐藏右侧悬浮侧边栏（社群/客服/邀请在 WebView 中不可用） */
+    .site-sidebar {
+        display: none !important;
+    }
+}
+
+/* ==============================================
+   6. 浅色主题适配
+   ============================================== */
+
+[data-theme="light"] .qr-modal-img {
+    background: #f5f5f5;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+[data-theme="light"] .sop-qr-inline-wrap {
+    background: #f8f9fa;
+    border-color: rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="light"] .sop-qr-inline-hint {
+    color: #1a1a1a;
+}
+
+[data-theme="light"] .sop-qr-inline-sub {
+    color: #666;
+}
+
+[data-theme="light"] .sop-sidebar-entry:hover {
+    background: rgba(0, 0, 0, 0.04);
+}
+
+[data-theme="light"] .sop-hover-qr-popover,
+[data-theme="light"] .sop-float-qr-popover {
+    background: #fff;
+    border-color: rgba(0, 0, 0, 0.1);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+}
+
+[data-theme="light"] .sop-hover-qr-popover::after,
+[data-theme="light"] .sop-float-qr-popover::after {
+    background: #fff;
+    border-color: rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="light"] .sop-hover-qr-text {
+    color: #555;
+}
+
+[data-theme="light"] .sop-dual-title {
+    color: #1a1a1a;
+}
+
+[data-theme="light"] .sop-dual-desc {
+    color: #666;
+}
+
+[data-theme="light"] .sop-dual-card:hover {
+    background: rgba(0, 0, 0, 0.04);
+}
+
+[data-theme="light"] .sop-dual-divider {
+    background: rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="light"] .sop-community-btn {
+    color: #0A3E6F;
+    border-color: #0A3E6F;
+}
+
+[data-theme="light"] .sop-community-btn:hover {
+    background: #0A3E6F;
+    color: #fff;
+}
+
+/* 侧边栏浅色 */
+[data-theme="light"] .site-sidebar {
+    background: #fff;
+    border-color: rgba(0, 0, 0, 0.1);
+    box-shadow: -2px 0 16px rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="light"] .sidebar-btn {
+    color: #666;
+}
+
+[data-theme="light"] .sidebar-btn:hover {
+    color: #2563EB;
+    background: rgba(37, 99, 235, 0.06);
+}
+
+[data-theme="light"] .sidebar-divider {
+    background: rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="light"] .sidebar-popover {
+    background: #fff;
+    border-color: rgba(0, 0, 0, 0.1);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+}
+
+[data-theme="light"] .sidebar-popover::after {
+    background: #fff;
+    border-color: rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="light"] .sidebar-popover-text {
+    color: #555;
+}
+
+[data-theme="light"] .sidebar-card-title {
+    color: #1a1a1a;
+}
+
+[data-theme="light"] .sidebar-card-tag.tag-gray,
+[data-theme="light"] .sidebar-card-tag.tag-orange,
+[data-theme="light"] .sidebar-card-tag.tag-red,
+[data-theme="light"] .sidebar-card-tag.tag-green,
+[data-theme="light"] .sidebar-card-tag.tag-purple {
+    background: rgba(0, 0, 0, 0.06);
+    color: #525252;
+}
+
+[data-theme="light"] .sidebar-card-value {
+    color: #d97706;
+}
+
+[data-theme="light"] .sidebar-card-footer {
+    color: #999;
+}

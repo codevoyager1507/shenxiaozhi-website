@@ -1,0 +1,5 @@
+<!-- favicon.svg — 审小智拟人头像，用于浏览器标签图标 -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     viewBox="0 0 32 32" width="32" height="32">
+  <image href="favicon-256.png" x="0" y="0" width="32" height="32"/>
+</svg>

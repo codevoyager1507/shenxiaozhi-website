@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="blueGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#2563EB"/>
+      <stop offset="100%" style="stop-color:#60A5FA"/>
+    </linearGradient>
+    <linearGradient id="hairGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1E40AF"/>
+      <stop offset="100%" style="stop-color:#3B82F6"/>
+    </linearGradient>
+    <linearGradient id="suitGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#1E3A5F"/>
+      <stop offset="100%" style="stop-color:#0F2940"/>
+    </linearGradient>
+  </defs>
+  
+  <!-- 背景圆角方形 -->
+  <rect x="16" y="16" width="480" height="480" rx="96" ry="96" fill="white" stroke="#E5E7EB" stroke-width="2"/>
+  
+  <!-- 外部C形装饰 -->
+  <path d="M380 120 C420 160, 430 220, 420 280 C410 340, 380 380, 340 400" 
+        stroke="url(#blueGrad)" stroke-width="28" fill="none" stroke-linecap="round" opacity="0.9"/>
+  
+  <!-- C形末端小圆点 -->
+  <circle cx="340" cy="400" r="14" fill="url(#blueGrad)"/>
+  <circle cx="380" cy="120" r="10" fill="url(#blueGrad)" opacity="0.7"/>
+  
+  <!-- 人物头部 -->
+  <ellipse cx="256" cy="210" rx="80" ry="85" fill="#FDDCB5"/>
+  
+  <!-- 头发 -->
+  <path d="M176 195 C176 140, 210 105, 256 100 C302 105, 336 140, 336 195 C336 175, 320 150, 296 140 C272 130, 240 130, 216 140 C192 150, 176 175, 176 195Z" 
+        fill="url(#hairGrad)"/>
+  
+  <!-- 头发高光 -->
+  <path d="M210 130 C225 115, 250 108, 270 112" stroke="#60A5FA" stroke-width="3" fill="none" opacity="0.5" stroke-linecap="round"/>
+  
+  <!-- 眼睛 -->
+  <ellipse cx="228" cy="215" rx="18" ry="20" fill="white"/>
+  <ellipse cx="284" cy="215" rx="18" ry="20" fill="white"/>
+  <ellipse cx="232" cy="218" rx="10" ry="12" fill="#1E3A5F"/>
+  <ellipse cx="288" cy="218" rx="10" ry="12" fill="#1E3A5F"/>
+  <!-- 眼睛高光 -->
+  <circle cx="236" cy="212" r="4" fill="white"/>
+  <circle cx="292" cy="212" r="4" fill="white"/>
+  
+  <!-- 眉毛 -->
+  <path d="M210 195 C218 188, 236 188, 244 192" stroke="#1E3A5F" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+  <path d="M268 192 C276 188, 294 188, 302 195" stroke="#1E3A5F" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+  
+  <!-- 嘴巴微笑 -->
+  <path d="M238 248 C248 260, 264 260, 274 248" stroke="#1E3A5F" stroke-width="3" fill="none" stroke-linecap="round"/>
+  
+  <!-- 耳朵 -->
+  <ellipse cx="176" cy="220" rx="14" ry="18" fill="#FDDCB5"/>
+  <ellipse cx="336" cy="220" rx="14" ry="18" fill="#FDDCB5"/>
+  
+  <!-- 身体/西装 -->
+  <path d="M186 300 C186 280, 210 268, 256 268 C302 268, 326 280, 326 300 L340 420 C340 430, 330 440, 256 440 C182 440, 172 430, 172 420 Z" 
+        fill="url(#suitGrad)"/>
+  
+  <!-- 衬衫领口 -->
+  <path d="M232 275 L256 310 L280 275" fill="white" stroke="#E5E7EB" stroke-width="1"/>
+  
+  <!-- 领带 -->
+  <path d="M252 280 L256 340 L260 280 Z" fill="#2563EB"/>
+  <path d="M248 278 L264 278 L260 290 L252 290 Z" fill="#1E40AF"/>
+  
+  <!-- 西装扣子 -->
+  <circle cx="256" cy="350" r="5" fill="#60A5FA" opacity="0.6"/>
+  
+  <!-- 文字：审小智 -->
+  <text x="256" y="490" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="36" font-weight="700" fill="#1E3A5F" letter-spacing="4">审小智</text>
+</svg>
