@@ -260,11 +260,6 @@
 }
 
 /* ========== 深色背景区域修复 ========== */
-[data-theme="light"] section,
-[data-theme="light"] div {
-    background-color: inherit;
-}
-
 [data-theme="light"] .bg-black,
 [data-theme="light"] .bg-gray-900,
 [data-theme="light"] .bg-gray-800 {
@@ -274,4 +269,381 @@
 [data-theme="light"] .bg-gray-700,
 [data-theme="light"] .bg-gray-600 {
     background: #F3F4F6 !important;
+}
+
+/* ================================================================
+   知识库页面 (.kb-*) 浅色适配
+   ================================================================ */
+
+[data-theme="light"] .kb-layout,
+[data-theme="light"] .kb-main,
+[data-theme="light"] .kb-content-area {
+    background: #F8F9FA !important;
+    color: #1A1A1A !important;
+}
+
+[data-theme="light"] .kb-sidebar {
+    background: #FFFFFF !important;
+    border-right: 1px solid #E5E7EB !important;
+    color: #1A1A1A !important;
+}
+
+[data-theme="light"] .kb-topbar {
+    background: #FFFFFF !important;
+    border-bottom: 1px solid #E5E7EB !important;
+    color: #1A1A1A !important;
+}
+
+[data-theme="light"] .kb-category-tabs {
+    background: #FFFFFF !important;
+    border-bottom: 1px solid #E5E7EB !important;
+}
+
+[data-theme="light"] .kb-category-tab {
+    color: #6B7280 !important;
+    background: transparent !important;
+}
+
+[data-theme="light"] .kb-category-tab.active {
+    color: #2563EB !important;
+    background: rgba(37, 99, 235, 0.08) !important;
+    border-color: #2563EB !important;
+}
+
+[data-theme="light"] .kb-category-tab:hover {
+    color: #1A1A1A !important;
+    background: #F3F4F6 !important;
+}
+
+[data-theme="light"] .kb-content-body {
+    background: #FFFFFF !important;
+    color: #1A1A1A !important;
+}
+
+[data-theme="light"] .kb-article-wrap {
+    color: #1A1A1A !important;
+}
+
+[data-theme="light"] .kb-chat-panel {
+    background: #FFFFFF !important;
+    border-left: 1px solid #E5E7EB !important;
+    color: #1A1A1A !important;
+}
+
+[data-theme="light"] .kb-chat-header {
+    background: #FFFFFF !important;
+    border-bottom: 1px solid #E5E7EB !important;
+    color: #1A1A1A !important;
+}
+
+[data-theme="light"] .kb-chat-toggle-btn {
+    color: #6B7280 !important;
+}
+
+[data-theme="light"] .kb-chat-toggle-btn:hover {
+    color: #1A1A1A !important;
+    background: #F3F4F6 !important;
+}
+
+[data-theme="light"] .kb-chat-messages {
+    background: #F8F9FA !important;
+    color: #1A1A1A !important;
+}
+
+[data-theme="light"] .kb-chat-welcome {
+    color: #6B7280 !important;
+}
+
+[data-theme="light"] .kb-chat-welcome strong {
+    color: #1A1A1A !important;
+}
+
+[data-theme="light"] .kb-chat-msg {
+    color: #1A1A1A !important;
+}
+
+[data-theme="light"] .kb-chat-msg-body {
+    color: #1A1A1A !important;
+}
+
+[data-theme="light"] .kb-chat-msg-user .kb-chat-msg-body {
+    background: linear-gradient(135deg, #2563EB, #6366F1) !important;
+    color: #FFFFFF !important;
+}
+
+[data-theme="light"] .kb-chat-typing {
+    color: #6B7280 !important;
+}
+
+[data-theme="light"] .kb-chat-input-area {
+    background: #FFFFFF !important;
+    border-top: 1px solid #E5E7EB !important;
+}
+
+[data-theme="light"] .kb-chat-input-wrap input,
+[data-theme="light"] .kb-chat-input-wrap textarea {
+    background: #F3F4F6 !important;
+    color: #1A1A1A !important;
+    border: 1px solid #E5E7EB !important;
+}
+
+[data-theme="light"] .kb-chat-login-prompt {
+    color: #6B7280 !important;
+}
+
+[data-theme="light"] .kb-resize-handle {
+    background: #E5E7EB !important;
+}
+
+[data-theme="light"] .kb-resize-handle:hover,
+[data-theme="light"] .kb-resize-handle.dragging {
+    background: #2563EB !important;
+}
+
+/* 知识库品牌区域 */
+[data-theme="light"] .kb-brand-title {
+    color: #1A1A1A !important;
+}
+
+[data-theme="light"] .kb-brand-sep {
+    color: #6B7280 !important;
+}
+
+[data-theme="light"] .kb-brand-tagline {
+    color: #6B7280 !important;
+}
+
+[data-theme="light"] .kb-brand-sub,
+[data-theme="light"] .kb-home-subtitle {
+    color: #6B7280 !important;
+}
+
+/* 知识库通用元素 */
+[data-theme="light"] .kb-layout *,
+[data-theme="light"] .kb-main *,
+[data-theme="light"] .kb-sidebar * {
+    border-color: #E5E7EB !important;
+}
+
+/* ================================================================
+   聊天页面 浅色适配 (覆盖 chat.css 硬编码深色值)
+   ================================================================ */
+
+/* 聊天主区域 */
+[data-theme="light"] #chat-messages,
+[data-theme="light"] #chat-main,
+[data-theme="light"] .chat-main-area {
+    background: #F8F9FA !important;
+    color: #1A1A1A !important;
+}
+
+/* 消息气泡 - 助手 */
+[data-theme="light"] .msg-bubble {
+    background: #FFFFFF !important;
+    color: #1A1A1A !important;
+    border: 1px solid #E5E7EB !important;
+}
+
+/* 消息气泡 - 用户 */
+[data-theme="light"] .msg-user .msg-bubble {
+    background: linear-gradient(135deg, #2563EB, #6366F1) !important;
+    color: #FFFFFF !important;
+    border: none !important;
+}
+
+/* 思考文字 */
+[data-theme="light"] .thinking-text {
+    color: rgba(0, 0, 0, 0.5) !important;
+}
+
+[data-theme="light"] .thinking-duration-badge {
+    color: rgba(0, 0, 0, 0.35) !important;
+}
+
+[data-theme="light"] .thinking-duration-badge:hover {
+    color: rgba(0, 0, 0, 0.6) !important;
+}
+
+/* 聊天Markdown表格 */
+[data-theme="light"] .msg-bubble .md-table-wrap {
+    border: 1px solid #E5E7EB !important;
+}
+
+[data-theme="light"] .msg-bubble .md-table th {
+    background: #F3F4F6 !important;
+    color: #1A1A1A !important;
+    border-bottom: 1px solid #E5E7EB !important;
+    border-right: 1px solid #E5E7EB !important;
+}
+
+[data-theme="light"] .msg-bubble .md-table td {
+    color: #1A1A1A !important;
+    border-bottom: 1px solid #E5E7EB !important;
+    border-right: 1px solid #E5E7EB !important;
+}
+
+[data-theme="light"] .msg-bubble .md-table tr:hover td {
+    background: rgba(37, 99, 235, 0.03) !important;
+}
+
+/* 聊天代码块 */
+[data-theme="light"] .msg-bubble pre {
+    background: #F3F4F6 !important;
+    color: #1A1A1A !important;
+    border: 1px solid #E5E7EB !important;
+}
+
+[data-theme="light"] .msg-bubble code {
+    background: #F3F4F6 !important;
+    color: #1A1A1A !important;
+}
+
+/* 聊天输入区 */
+[data-theme="light"] #chat-input-area,
+[data-theme="light"] .chat-input-wrapper,
+[data-theme="light"] #chat-input-container {
+    background: #FFFFFF !important;
+    border-top: 1px solid #E5E7EB !important;
+}
+
+[data-theme="light"] #chat-input,
+[data-theme="light"] textarea#chat-input {
+    background: #F3F4F6 !important;
+    color: #1A1A1A !important;
+    border: 1px solid #E5E7EB !important;
+}
+
+[data-theme="light"] #chat-input::placeholder {
+    color: #9CA3AF !important;
+}
+
+/* 聊天侧边栏 */
+[data-theme="light"] #chat-sidebar,
+[data-theme="light"] .chat-sidebar {
+    background: #FFFFFF !important;
+    border-right: 1px solid #E5E7EB !important;
+    color: #1A1A1A !important;
+}
+
+/* 聊天页面标题等白色文字 */
+[data-theme="light"] #chat-messages .text-white {
+    color: #1A1A1A !important;
+}
+
+[data-theme="light"] #chat-messages .bg-white\/5 {
+    background: rgba(0, 0, 0, 0.03) !important;
+}
+
+/* 聊天进度条 */
+[data-theme="light"] .progress-bar,
+[data-theme="light"] [class*="progress"] {
+    background: #E5E7EB !important;
+}
+
+/* SOP区域 */
+[data-theme="light"] .sop-section,
+[data-theme="light"] [class*="sop-"] {
+    color: #1A1A1A !important;
+}
+
+/* 预览面板 */
+[data-theme="light"] #preview-panel,
+[data-theme="light"] .preview-panel {
+    background: #FFFFFF !important;
+    border-left: 1px solid #E5E7EB !important;
+    color: #1A1A1A !important;
+}
+
+/* 功能标签按钮 */
+[data-theme="light"] .tool-btn,
+[data-theme="light"] [class*="tool-tag"] {
+    background: #F3F4F6 !important;
+    color: #1A1A1A !important;
+    border: 1px solid #E5E7EB !important;
+}
+
+[data-theme="light"] .tool-btn:hover,
+[data-theme="light"] [class*="tool-tag"]:hover {
+    background: #E5E7EB !important;
+    color: #1A1A1A !important;
+}
+
+[data-theme="light"] .tool-btn.active,
+[data-theme="light"] [class*="tool-tag"].active {
+    background: rgba(37, 99, 235, 0.1) !important;
+    color: #2563EB !important;
+    border-color: #2563EB !important;
+}
+
+/* 底部悬浮栏 */
+[data-theme="light"] aside[class*="fixed"],
+[data-theme="light"] [class*="floating-bar"] {
+    background: #FFFFFF !important;
+    border: 1px solid #E5E7EB !important;
+    color: #1A1A1A !important;
+}
+
+/* 通用rgba白色文字→深色文字 */
+[data-theme="light"] .text-white\/30,
+[data-theme="light"] .text-white\/50,
+[data-theme="light"] .text-white\/60,
+[data-theme="light"] .text-white\/70 {
+    color: #6B7280 !important;
+}
+
+[data-theme="light"] .text-white\/80,
+[data-theme="light"] .text-white\/90 {
+    color: #1A1A1A !important;
+}
+
+/* 通用rgba白色背景→浅色背景 */
+[data-theme="light"] .bg-white\/5 {
+    background: rgba(0, 0, 0, 0.03) !important;
+}
+
+[data-theme="light"] .bg-white\/10 {
+    background: rgba(0, 0, 0, 0.05) !important;
+}
+
+/* 通用白色边框→浅色边框 */
+[data-theme="light"] .border-white\/5,
+[data-theme="light"] .border-white\/10,
+[data-theme="light"] .border-white\/12,
+[data-theme="light"] .border-white\/20 {
+    border-color: #E5E7EB !important;
+}
+
+/* chat.css 特定硬编码深色覆盖 */
+[data-theme="light"] .bg-bg-darker {
+    background: #F3F4F6 !important;
+}
+
+[data-theme="light"] [style*="background: #1e1e2e"],
+[data-theme="light"] [style*="background: #111827"] {
+    background: #F8F9FA !important;
+}
+
+/* 首页SOP深色卡片 */
+[data-theme="light"] .sop-card,
+[data-theme="light"] [class*="sop-card"] {
+    background: #FFFFFF !important;
+    color: #1A1A1A !important;
+    border: 1px solid #E5E7EB !important;
+}
+
+[data-theme="light"] .sop-community-section {
+    background: #F8F9FA !important;
+    color: #1A1A1A !important;
+}
+
+[data-theme="light"] .sop-community-section h2,
+[data-theme="light"] .sop-community-section p {
+    color: #1A1A1A !important;
+}
+
+/* 二维码弹窗 */
+[data-theme="light"] .qr-modal,
+[data-theme="light"] [class*="qr-modal"] {
+    background: #FFFFFF !important;
+    color: #1A1A1A !important;
 }
